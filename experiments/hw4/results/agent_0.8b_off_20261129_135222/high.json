@@ -1,0 +1,455 @@
+{
+  "model": "qwen3.5-0.8b",
+  "arrival": "high",
+  "workload": {
+    "sessions": 3,
+    "rounds_per_session": 3,
+    "tool": "fixed calculator result, simulated 0.05-second wait after turn 1",
+    "max_output_tokens_per_request": 48,
+    "sampling": "greedy, temperature=0, EOS enabled, enable_thinking=false",
+    "next_turn_history": "fixed transcript; generated output is recorded but not fed back"
+  },
+  "summary": {
+    "requests": 9,
+    "sessions": 3,
+    "wall_s": 7.654924579896033,
+    "input_tokens": 2361,
+    "output_tokens": 70,
+    "input_tokens_per_s": 308.4289042116293,
+    "output_tokens_per_s": 9.144440192636193,
+    "model_request_wall_sum_s": 22.41285337973386,
+    "simulated_tool_wait_sum_s": 0.1502328785136342,
+    "ttft_p50_s": 0.6525220600888133,
+    "ttft_p95_s": 4.531071729958057,
+    "tpot_p50_s": 0.05442080041393638,
+    "tpot_p95_s": 0.13721929537132382,
+    "request_p50_s": 1.5715135196223855,
+    "request_p95_s": 5.629145920276642,
+    "session_p50_s": 7.609996779821813,
+    "session_p95_s": 7.65344063937664,
+    "p95_request_sample_n": 9,
+    "p95_session_sample_n": 3
+  },
+  "quality": {
+    "passed": 8,
+    "total": 9,
+    "checks": [
+      {
+        "session": "A",
+        "turn": 1,
+        "expected_substrings": [
+          "ORANGE"
+        ],
+        "passed": true
+      },
+      {
+        "session": "A",
+        "turn": 2,
+        "expected_substrings": [
+          "42"
+        ],
+        "passed": true
+      },
+      {
+        "session": "A",
+        "turn": 3,
+        "expected_substrings": [
+          "42",
+          "ORANGE"
+        ],
+        "passed": true
+      },
+      {
+        "session": "B",
+        "turn": 1,
+        "expected_substrings": [
+          "PURPLE"
+        ],
+        "passed": true
+      },
+      {
+        "session": "B",
+        "turn": 2,
+        "expected_substrings": [
+          "42"
+        ],
+        "passed": false
+      },
+      {
+        "session": "B",
+        "turn": 3,
+        "expected_substrings": [
+          "42",
+          "PURPLE"
+        ],
+        "passed": true
+      },
+      {
+        "session": "C",
+        "turn": 1,
+        "expected_substrings": [
+          "SILVER"
+        ],
+        "passed": true
+      },
+      {
+        "session": "C",
+        "turn": 2,
+        "expected_substrings": [
+          "42"
+        ],
+        "passed": true
+      },
+      {
+        "session": "C",
+        "turn": 3,
+        "expected_substrings": [
+          "42",
+          "SILVER"
+        ],
+        "passed": true
+      }
+    ]
+  },
+  "session_records": [
+    {
+      "session": "A",
+      "started_s": 4950634.56058655,
+      "ended_s": 4950642.17058333,
+      "completion_s": 7.609996779821813,
+      "requests": [
+        {
+          "session": "A",
+          "turn": 1,
+          "messages": [
+            {
+              "role": "system",
+              "content": "Answer briefly in plain text. Do not repeat the question or context."
+            },
+            {
+              "role": "user",
+              "content": "Session A has key ORANGE. Session A has key ORANGE. Session A has key ORANGE. Session A has key ORANGE. Session A has key ORANGE. Session A has key ORANGE. Session A has key ORANGE. Session A has key ORANGE. Session A has key ORANGE. Session A has key ORANGE. Session A has key ORANGE. Session A has key ORANGE. Session A has key ORANGE. Session A has key ORANGE. Session A has key ORANGE. Session A has key ORANGE. \nWhat is the session key? /no_think"
+            }
+          ],
+          "output": "ORANGE",
+          "prompt_tokens": 154,
+          "completion_tokens": 3,
+          "request_start_s": 4950634.56058855,
+          "request_end_s": 4950635.05478245,
+          "request_latency_s": 0.4941939003765583,
+          "ttft_s": 0.17076036985963583,
+          "tpot_s": 0.13721929537132382,
+          "chunk_count": 2,
+          "finish_reason": "stop"
+        },
+        {
+          "session": "A",
+          "turn": 2,
+          "messages": [
+            {
+              "role": "system",
+              "content": "Answer briefly in plain text. Do not repeat the question or context."
+            },
+            {
+              "role": "user",
+              "content": "Session A has key ORANGE. Session A has key ORANGE. Session A has key ORANGE. Session A has key ORANGE. Session A has key ORANGE. Session A has key ORANGE. Session A has key ORANGE. Session A has key ORANGE. Session A has key ORANGE. Session A has key ORANGE. Session A has key ORANGE. Session A has key ORANGE. Session A has key ORANGE. Session A has key ORANGE. Session A has key ORANGE. Session A has key ORANGE. \nWhat is the session key? /no_think"
+            },
+            {
+              "role": "assistant",
+              "content": "The session key is ORANGE."
+            },
+            {
+              "role": "user",
+              "content": "Calculator returned 42 for 17 + 25. State the session key and calculator result. /no_think"
+            }
+          ],
+          "output": "42, 17 + 25",
+          "prompt_tokens": 197,
+          "completion_tokens": 11,
+          "request_start_s": 4950635.1048908,
+          "request_end_s": 4950640.73403672,
+          "request_latency_s": 5.629145920276642,
+          "ttft_s": 4.4095670795068145,
+          "tpot_s": 0.11731638507917523,
+          "chunk_count": 10,
+          "finish_reason": "stop"
+        },
+        {
+          "session": "A",
+          "turn": 3,
+          "messages": [
+            {
+              "role": "system",
+              "content": "Answer briefly in plain text. Do not repeat the question or context."
+            },
+            {
+              "role": "user",
+              "content": "Session A has key ORANGE. Session A has key ORANGE. Session A has key ORANGE. Session A has key ORANGE. Session A has key ORANGE. Session A has key ORANGE. Session A has key ORANGE. Session A has key ORANGE. Session A has key ORANGE. Session A has key ORANGE. Session A has key ORANGE. Session A has key ORANGE. Session A has key ORANGE. Session A has key ORANGE. Session A has key ORANGE. Session A has key ORANGE. \nWhat is the session key? /no_think"
+            },
+            {
+              "role": "assistant",
+              "content": "The session key is ORANGE."
+            },
+            {
+              "role": "user",
+              "content": "Calculator returned 42 for 17 + 25. State the session key and calculator result. /no_think"
+            },
+            {
+              "role": "assistant",
+              "content": "The session key is ORANGE; the result is 42."
+            },
+            {
+              "role": "user",
+              "content": "Additional context: ORANGE, 42. Additional context: ORANGE, 42. Additional context: ORANGE, 42. Additional context: ORANGE, 42. Additional context: ORANGE, 42. Additional context: ORANGE, 42. Additional context: ORANGE, 42. Additional context: ORANGE, 42. Additional context: ORANGE, 42. Additional context: ORANGE, 42. Additional context: ORANGE, 42. Additional context: ORANGE, 42. Additional context: ORANGE, 42. Additional context: ORANGE, 42. Additional context: ORANGE, 42. Additional context: ORANGE, 42. Additional context: ORANGE, 42. Additional context: ORANGE, 42. Additional context: ORANGE, 42. Additional context: ORANGE, 42. \nSummarize the session key and calculator result. /no_think"
+            }
+          ],
+          "output": "Session Key: ORANGE; Calculator Result: 42",
+          "prompt_tokens": 436,
+          "completion_tokens": 13,
+          "request_start_s": 4950640.73407774,
+          "request_end_s": 4950642.17053263,
+          "request_latency_s": 1.4364548893645406,
+          "ttft_s": 0.8781678397208452,
+          "tpot_s": 0.04279382418220242,
+          "chunk_count": 12,
+          "finish_reason": "stop"
+        }
+      ],
+      "tools": [
+        {
+          "tool": "calculator",
+          "expression": "17 + 25",
+          "fixed_result": "42",
+          "wait_s": 0.05005649942904711,
+          "simulated": true
+        }
+      ]
+    },
+    {
+      "session": "B",
+      "started_s": 4950634.56094409,
+      "ended_s": 4950641.861016,
+      "completion_s": 7.300071910023689,
+      "requests": [
+        {
+          "session": "B",
+          "turn": 1,
+          "messages": [
+            {
+              "role": "system",
+              "content": "Answer briefly in plain text. Do not repeat the question or context."
+            },
+            {
+              "role": "user",
+              "content": "Session B has key PURPLE. Session B has key PURPLE. Session B has key PURPLE. Session B has key PURPLE. Session B has key PURPLE. Session B has key PURPLE. Session B has key PURPLE. Session B has key PURPLE. Session B has key PURPLE. Session B has key PURPLE. Session B has key PURPLE. Session B has key PURPLE. Session B has key PURPLE. Session B has key PURPLE. Session B has key PURPLE. Session B has key PURPLE. \nWhat is the session key? /no_think"
+            }
+          ],
+          "output": "PURPLE",
+          "prompt_tokens": 154,
+          "completion_tokens": 3,
+          "request_start_s": 4950634.56094589,
+          "request_end_s": 4950635.05486109,
+          "request_latency_s": 0.4939152002334595,
+          "ttft_s": 0.3360906597226858,
+          "tpot_s": 0.05442080041393638,
+          "chunk_count": 2,
+          "finish_reason": "stop"
+        },
+        {
+          "session": "B",
+          "turn": 2,
+          "messages": [
+            {
+              "role": "system",
+              "content": "Answer briefly in plain text. Do not repeat the question or context."
+            },
+            {
+              "role": "user",
+              "content": "Session B has key PURPLE. Session B has key PURPLE. Session B has key PURPLE. Session B has key PURPLE. Session B has key PURPLE. Session B has key PURPLE. Session B has key PURPLE. Session B has key PURPLE. Session B has key PURPLE. Session B has key PURPLE. Session B has key PURPLE. Session B has key PURPLE. Session B has key PURPLE. Session B has key PURPLE. Session B has key PURPLE. Session B has key PURPLE. \nWhat is the session key? /no_think"
+            },
+            {
+              "role": "assistant",
+              "content": "The session key is PURPLE."
+            },
+            {
+              "role": "user",
+              "content": "Calculator returned 42 for 19 + 23. State the session key and calculator result. /no_think"
+            }
+          ],
+          "output": "45",
+          "prompt_tokens": 197,
+          "completion_tokens": 3,
+          "request_start_s": 4950635.10501664,
+          "request_end_s": 4950639.73077014,
+          "request_latency_s": 4.625753499567509,
+          "ttft_s": 4.531071729958057,
+          "tpot_s": 0.025080214720219374,
+          "chunk_count": 2,
+          "finish_reason": "stop"
+        },
+        {
+          "session": "B",
+          "turn": 3,
+          "messages": [
+            {
+              "role": "system",
+              "content": "Answer briefly in plain text. Do not repeat the question or context."
+            },
+            {
+              "role": "user",
+              "content": "Session B has key PURPLE. Session B has key PURPLE. Session B has key PURPLE. Session B has key PURPLE. Session B has key PURPLE. Session B has key PURPLE. Session B has key PURPLE. Session B has key PURPLE. Session B has key PURPLE. Session B has key PURPLE. Session B has key PURPLE. Session B has key PURPLE. Session B has key PURPLE. Session B has key PURPLE. Session B has key PURPLE. Session B has key PURPLE. \nWhat is the session key? /no_think"
+            },
+            {
+              "role": "assistant",
+              "content": "The session key is PURPLE."
+            },
+            {
+              "role": "user",
+              "content": "Calculator returned 42 for 19 + 23. State the session key and calculator result. /no_think"
+            },
+            {
+              "role": "assistant",
+              "content": "The session key is PURPLE; the result is 42."
+            },
+            {
+              "role": "user",
+              "content": "Additional context: PURPLE, 42. Additional context: PURPLE, 42. Additional context: PURPLE, 42. Additional context: PURPLE, 42. Additional context: PURPLE, 42. Additional context: PURPLE, 42. Additional context: PURPLE, 42. Additional context: PURPLE, 42. Additional context: PURPLE, 42. Additional context: PURPLE, 42. Additional context: PURPLE, 42. Additional context: PURPLE, 42. Additional context: PURPLE, 42. Additional context: PURPLE, 42. Additional context: PURPLE, 42. Additional context: PURPLE, 42. Additional context: PURPLE, 42. Additional context: PURPLE, 42. Additional context: PURPLE, 42. Additional context: PURPLE, 42. \nSummarize the session key and calculator result. /no_think"
+            }
+          ],
+          "output": "Session key: PURPLE; Calculator result: 42.",
+          "prompt_tokens": 436,
+          "completion_tokens": 14,
+          "request_start_s": 4950639.73080684,
+          "request_end_s": 4950641.86095596,
+          "request_latency_s": 2.130149120464921,
+          "ttft_s": 0.5027474407106638,
+          "tpot_s": 0.12170933917737924,
+          "chunk_count": 13,
+          "finish_reason": "stop"
+        }
+      ],
+      "tools": [
+        {
+          "tool": "calculator",
+          "expression": "19 + 23",
+          "fixed_result": "42",
+          "wait_s": 0.050117289647459984,
+          "simulated": true
+        }
+      ]
+    },
+    {
+      "session": "C",
+      "started_s": 4950634.56138112,
+      "ended_s": 4950642.21482176,
+      "completion_s": 7.65344063937664,
+      "requests": [
+        {
+          "session": "C",
+          "turn": 1,
+          "messages": [
+            {
+              "role": "system",
+              "content": "Answer briefly in plain text. Do not repeat the question or context."
+            },
+            {
+              "role": "user",
+              "content": "Session C has key SILVER. Session C has key SILVER. Session C has key SILVER. Session C has key SILVER. Session C has key SILVER. Session C has key SILVER. Session C has key SILVER. Session C has key SILVER. Session C has key SILVER. Session C has key SILVER. Session C has key SILVER. Session C has key SILVER. Session C has key SILVER. Session C has key SILVER. Session C has key SILVER. Session C has key SILVER. \nWhat is the session key? /no_think"
+            }
+          ],
+          "output": "SILVER",
+          "prompt_tokens": 154,
+          "completion_tokens": 4,
+          "request_start_s": 4950634.56138359,
+          "request_end_s": 4950639.68657489,
+          "request_latency_s": 5.125191300176084,
+          "ttft_s": 0.6525220600888133,
+          "tpot_s": 0.030599953296283882,
+          "chunk_count": 3,
+          "finish_reason": "stop"
+        },
+        {
+          "session": "C",
+          "turn": 2,
+          "messages": [
+            {
+              "role": "system",
+              "content": "Answer briefly in plain text. Do not repeat the question or context."
+            },
+            {
+              "role": "user",
+              "content": "Session C has key SILVER. Session C has key SILVER. Session C has key SILVER. Session C has key SILVER. Session C has key SILVER. Session C has key SILVER. Session C has key SILVER. Session C has key SILVER. Session C has key SILVER. Session C has key SILVER. Session C has key SILVER. Session C has key SILVER. Session C has key SILVER. Session C has key SILVER. Session C has key SILVER. Session C has key SILVER. \nWhat is the session key? /no_think"
+            },
+            {
+              "role": "assistant",
+              "content": "The session key is SILVER."
+            },
+            {
+              "role": "user",
+              "content": "Calculator returned 42 for 20 + 22. State the session key and calculator result. /no_think"
+            }
+          ],
+          "output": "42",
+          "prompt_tokens": 197,
+          "completion_tokens": 3,
+          "request_start_s": 4950639.73668165,
+          "request_end_s": 4950640.64321768,
+          "request_latency_s": 0.906536029651761,
+          "ttft_s": 0.8110845098271966,
+          "tpot_s": 0.0240854499861598,
+          "chunk_count": 2,
+          "finish_reason": "stop"
+        },
+        {
+          "session": "C",
+          "turn": 3,
+          "messages": [
+            {
+              "role": "system",
+              "content": "Answer briefly in plain text. Do not repeat the question or context."
+            },
+            {
+              "role": "user",
+              "content": "Session C has key SILVER. Session C has key SILVER. Session C has key SILVER. Session C has key SILVER. Session C has key SILVER. Session C has key SILVER. Session C has key SILVER. Session C has key SILVER. Session C has key SILVER. Session C has key SILVER. Session C has key SILVER. Session C has key SILVER. Session C has key SILVER. Session C has key SILVER. Session C has key SILVER. Session C has key SILVER. \nWhat is the session key? /no_think"
+            },
+            {
+              "role": "assistant",
+              "content": "The session key is SILVER."
+            },
+            {
+              "role": "user",
+              "content": "Calculator returned 42 for 20 + 22. State the session key and calculator result. /no_think"
+            },
+            {
+              "role": "assistant",
+              "content": "The session key is SILVER; the result is 42."
+            },
+            {
+              "role": "user",
+              "content": "Additional context: SILVER, 42. Additional context: SILVER, 42. Additional context: SILVER, 42. Additional context: SILVER, 42. Additional context: SILVER, 42. Additional context: SILVER, 42. Additional context: SILVER, 42. Additional context: SILVER, 42. Additional context: SILVER, 42. Additional context: SILVER, 42. Additional context: SILVER, 42. Additional context: SILVER, 42. Additional context: SILVER, 42. Additional context: SILVER, 42. Additional context: SILVER, 42. Additional context: SILVER, 42. Additional context: SILVER, 42. Additional context: SILVER, 42. Additional context: SILVER, 42. Additional context: SILVER, 42. \nSummarize the session key and calculator result. /no_think"
+            }
+          ],
+          "output": "The session key is SILVER and the calculator result is 42.",
+          "prompt_tokens": 436,
+          "completion_tokens": 16,
+          "request_start_s": 4950640.64326738,
+          "request_end_s": 4950642.2147809,
+          "request_latency_s": 1.5715135196223855,
+          "ttft_s": 0.5007663602009416,
+          "tpot_s": 0.06838869998852412,
+          "chunk_count": 15,
+          "finish_reason": "stop"
+        }
+      ],
+      "tools": [
+        {
+          "tool": "calculator",
+          "expression": "20 + 22",
+          "fixed_result": "42",
+          "wait_s": 0.05005908943712711,
+          "simulated": true
+        }
+      ]
+    }
+  ]
+}

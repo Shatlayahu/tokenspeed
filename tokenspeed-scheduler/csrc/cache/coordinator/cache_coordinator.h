@@ -428,9 +428,7 @@ public:
     bool ContainsHostCachedBlock(const CacheKey& key) const;
     bool IsHostCachedBlock(CacheBlockLocation location) const;
     std::int32_t NumHostCachedBlocks() const;
-    std::int32_t TotalHostLcmBlocks() const {
-        return host_pool_ == nullptr ? 0 : host_pool_->NumLcmBlocks();
-    }
+    std::int32_t TotalHostLcmBlocks() const { return host_pool_ == nullptr ? 0 : host_pool_->NumLcmBlocks(); }
     std::uint64_t HostCacheEvictions() const { return host_cache_evictions_; }
     std::int32_t NumPinnedHostCachedBlocks() const;
     void CacheHostBlock(CacheBlockRef& block_ref, const CacheKey& key);

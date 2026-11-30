@@ -1,11 +1,9 @@
 #!/usr/bin/env python3
 """Extended GDN recurrent-state isolation tests for Ascend NPU."""
 
+import standalone_gdn_ascend as base
 import torch
 import torch_npu  # noqa: F401
-
-import standalone_gdn_ascend as base
-
 
 DEVICE = base.DEVICE
 DTYPE = base.DTYPE
@@ -32,24 +30,43 @@ def make_sequence(seed):
 
     return {
         "q": torch.randn(
-            1, STEPS, NUM_Q_HEADS, HEAD_DIM,
-            device=DEVICE, dtype=DTYPE,
+            1,
+            STEPS,
+            NUM_Q_HEADS,
+            HEAD_DIM,
+            device=DEVICE,
+            dtype=DTYPE,
         ),
         "k": torch.randn(
-            1, STEPS, NUM_Q_HEADS, HEAD_DIM,
-            device=DEVICE, dtype=DTYPE,
+            1,
+            STEPS,
+            NUM_Q_HEADS,
+            HEAD_DIM,
+            device=DEVICE,
+            dtype=DTYPE,
         ),
         "v": torch.randn(
-            1, STEPS, NUM_V_HEADS, HEAD_DIM,
-            device=DEVICE, dtype=DTYPE,
-        ) * 0.5,
+            1,
+            STEPS,
+            NUM_V_HEADS,
+            HEAD_DIM,
+            device=DEVICE,
+            dtype=DTYPE,
+        )
+        * 0.5,
         "a": torch.randn(
-            1, STEPS, NUM_V_HEADS,
-            device=DEVICE, dtype=torch.float32,
+            1,
+            STEPS,
+            NUM_V_HEADS,
+            device=DEVICE,
+            dtype=torch.float32,
         ),
         "b": torch.randn(
-            1, STEPS, NUM_V_HEADS,
-            device=DEVICE, dtype=torch.float32,
+            1,
+            STEPS,
+            NUM_V_HEADS,
+            device=DEVICE,
+            dtype=torch.float32,
         ),
     }
 
@@ -57,43 +74,40 @@ def make_sequence(seed):
 def make_pool(state_dtype, seed=100):
     """Create a reproducible nonzero state pool."""
     torch.manual_seed(seed)
-    return torch.randn(
-        POOL_SIZE,
-        NUM_V_HEADS,
-        HEAD_DIM,
-        HEAD_DIM,
-        device=DEVICE,
-        dtype=state_dtype,
-    ) * 0.02
+    return (
+        torch.randn(
+            POOL_SIZE,
+            NUM_V_HEADS,
+            HEAD_DIM,
+            HEAD_DIM,
+            device=DEVICE,
+            dtype=state_dtype,
+        )
+        * 0.02
+    )
 
 
 def make_parameters(seed=200):
     torch.manual_seed(seed)
 
-    A_log = torch.randn(
-        NUM_V_HEADS, device=DEVICE, dtype=torch.float32
-    )
-    dt_bias = torch.randn(
-        NUM_V_HEADS, device=DEVICE, dtype=torch.float32
-    )
+    A_log = torch.randn(NUM_V_HEADS, device=DEVICE, dtype=torch.float32)
+    dt_bias = torch.randn(NUM_V_HEADS, device=DEVICE, dtype=torch.float32)
 
     return A_log, dt_bias
 
 
 def run_step(pool, seq, t, rows, A_log, dt_bias, scale):
     """Run one decode step for the supplied request rows."""
-    indices = torch.tensor(
-        rows, device=DEVICE, dtype=torch.int32
-    )
+    indices = torch.tensor(rows, device=DEVICE, dtype=torch.int32)
 
     out = base.gdn_decode_step(
-        seq["q"][:, t:t + 1].contiguous(),
-        seq["k"][:, t:t + 1].contiguous(),
-        seq["v"][:, t:t + 1].contiguous(),
+        seq["q"][:, t : t + 1].contiguous(),
+        seq["k"][:, t : t + 1].contiguous(),
+        seq["v"][:, t : t + 1].contiguous(),
         A_log=A_log,
-        a=seq["a"][:, t:t + 1].contiguous(),
+        a=seq["a"][:, t : t + 1].contiguous(),
         dt_bias=dt_bias,
-        b=seq["b"][:, t:t + 1].contiguous(),
+        b=seq["b"][:, t : t + 1].contiguous(),
         initial_state=pool,
         initial_state_indices=indices,
         scale=scale,
@@ -111,9 +125,7 @@ def run_sequence(pool, seq, row, A_log, dt_bias, scale):
     states = []
 
     for t in range(STEPS):
-        out = run_step(
-            pool, seq, t, [row], A_log, dt_bias, scale
-        )
+        out = run_step(pool, seq, t, [row], A_log, dt_bias, scale)
         outputs.append(out[0])
         states.append(pool[row].detach().cpu().clone())
 
@@ -144,13 +156,9 @@ def assert_unchanged(name, actual, expected):
     expected = expected.detach().cpu()
 
     if not torch.equal(actual, expected):
-        max_error = (
-            actual.float() - expected.float()
-        ).abs().max().item()
+        max_error = (actual.float() - expected.float()).abs().max().item()
 
-        raise AssertionError(
-            f"{name} was modified; max_abs_diff={max_error:.8g}"
-        )
+        raise AssertionError(f"{name} was modified; max_abs_diff={max_error:.8g}")
 
     print(f"PASS: {name}", flush=True)
 
@@ -166,25 +174,18 @@ def test_two_requests_same_batch(state_dtype):
     seq_b = make_sequence(302)
     initial_pool = make_pool(state_dtype, seed=303)
     A_log, dt_bias = make_parameters(seed=304)
-    scale = float(HEAD_DIM ** -0.5)
+    scale = float(HEAD_DIM**-0.5)
 
     # Baseline A: run A independently from its initial state.
     pool_a = initial_pool.clone()
-    ref_a_out, ref_a_states = run_sequence(
-        pool_a, seq_a, ROW_A, A_log, dt_bias, scale
-    )
+    ref_a_out, ref_a_states = run_sequence(pool_a, seq_a, ROW_A, A_log, dt_bias, scale)
 
     # Baseline B: run B independently from its initial state.
     pool_b = initial_pool.clone()
-    ref_b_out, ref_b_states = run_sequence(
-        pool_b, seq_b, ROW_B, A_log, dt_bias, scale
-    )
+    ref_b_out, ref_b_states = run_sequence(pool_b, seq_b, ROW_B, A_log, dt_bias, scale)
 
     # Combine A and B into one batch.
-    seq_ab = {
-        key: torch.cat([seq_a[key], seq_b[key]], dim=0)
-        for key in SEQ_KEYS
-    }
+    seq_ab = {key: torch.cat([seq_a[key], seq_b[key]], dim=0) for key in SEQ_KEYS}
 
     batch_pool = initial_pool.clone()
     batch_outputs = []
@@ -243,27 +244,34 @@ def test_single_request_update(state_dtype):
     seq_a = make_sequence(401)
     initial_pool = make_pool(state_dtype, seed=402)
     A_log, dt_bias = make_parameters(seed=403)
-    scale = float(HEAD_DIM ** -0.5)
+    scale = float(HEAD_DIM**-0.5)
 
     # Baseline: execute A's first token independently.
     baseline_pool = initial_pool.clone()
     ref_out = run_step(
-        baseline_pool, seq_a, 0, [ROW_A],
-        A_log, dt_bias, scale,
+        baseline_pool,
+        seq_a,
+        0,
+        [ROW_A],
+        A_log,
+        dt_bias,
+        scale,
     )
     ref_state = baseline_pool[ROW_A].detach().cpu().clone()
 
     # The real test pool also contains B's live state.
     test_pool = initial_pool.clone()
     b_before = test_pool[ROW_B].detach().clone()
-    unused_before = {
-        row: test_pool[row].detach().clone()
-        for row in UNUSED_ROWS
-    }
+    unused_before = {row: test_pool[row].detach().clone() for row in UNUSED_ROWS}
 
     actual_out = run_step(
-        test_pool, seq_a, 0, [ROW_A],
-        A_log, dt_bias, scale,
+        test_pool,
+        seq_a,
+        0,
+        [ROW_A],
+        A_log,
+        dt_bias,
+        scale,
     )
     actual_state = test_pool[ROW_A].detach().cpu().clone()
 
@@ -296,7 +304,7 @@ def test_cleared_slot_reuse(state_dtype):
     initial_pool = make_pool(state_dtype, seed=501)
     A_log, dt_bias = make_parameters(seed=502)
     seq_c = make_sequence(503)
-    scale = float(HEAD_DIM ** -0.5)
+    scale = float(HEAD_DIM**-0.5)
 
     # Simulate the pool containing an old request's state.
     actual_pool = initial_pool.clone()
@@ -305,10 +313,7 @@ def test_cleared_slot_reuse(state_dtype):
         raise AssertionError("Expected the old slot to contain nonzero state.")
 
     b_before = actual_pool[ROW_B].detach().clone()
-    unused_before = {
-        row: actual_pool[row].detach().clone()
-        for row in UNUSED_ROWS
-    }
+    unused_before = {row: actual_pool[row].detach().clone() for row in UNUSED_ROWS}
 
     # Simulate releasing A and explicitly clearing its state slot.
     actual_pool[ROW_A].zero_()

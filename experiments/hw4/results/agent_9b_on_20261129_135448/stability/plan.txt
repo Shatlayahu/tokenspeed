@@ -1,0 +1,5 @@
+arrival=high
+rounds=20
+requests_per_round=9
+planned_requests=180
+flush_between_rounds=no

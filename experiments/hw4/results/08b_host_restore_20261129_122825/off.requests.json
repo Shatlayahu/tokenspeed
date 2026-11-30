@@ -1,0 +1,34 @@
+[
+  {
+    "label": "prime_A",
+    "latency_s": 1.1752902595326304,
+    "prompt_tokens": 672,
+    "completion_tokens": 16,
+    "cached_tokens": null,
+    "output": "\nStored answer:\nStored answer:\nStored answer:\nStored answer:"
+  },
+  {
+    "label": "pressure_B",
+    "latency_s": 1.1621367800980806,
+    "prompt_tokens": 612,
+    "completion_tokens": 16,
+    "cached_tokens": null,
+    "output": "\nStored answer:\nStored answer:\nStored answer:\nStored answer:"
+  },
+  {
+    "label": "pressure_C",
+    "latency_s": 1.1256329491734505,
+    "prompt_tokens": 612,
+    "completion_tokens": 16,
+    "cached_tokens": null,
+    "output": "\nStored answer:\nStored answer:\nStored answer:\nStored answer:"
+  },
+  {
+    "label": "return_A",
+    "latency_s": 1.2492579901590943,
+    "prompt_tokens": 681,
+    "completion_tokens": 16,
+    "cached_tokens": null,
+    "output": " ORANGE.\nAnswer in one word: ORANGE.\nAnswer in one"
+  }
+]

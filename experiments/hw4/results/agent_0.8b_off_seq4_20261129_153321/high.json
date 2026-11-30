@@ -1,0 +1,458 @@
+{
+  "model": "qwen3.5-0.8b",
+  "arrival": "high",
+  "workload": {
+    "sessions": 3,
+    "rounds_per_session": 3,
+    "tool": "fixed calculator result, simulated 0.05-second wait after turn 1",
+    "max_output_tokens_per_request": 48,
+    "sampling": "greedy, temperature=0, EOS enabled, enable_thinking=false",
+    "next_turn_history": "fixed transcript; generated output is recorded but not fed back"
+  },
+  "summary": {
+    "requests": 9,
+    "sessions": 3,
+    "wall_s": 7.829247750341892,
+    "input_tokens": 2781,
+    "output_tokens": 72,
+    "input_tokens_per_s": 355.20653946332936,
+    "output_tokens_per_s": 9.196285811348334,
+    "model_request_wall_sum_s": 22.785238809883595,
+    "simulated_tool_wait_sum_s": 0.15027919970452785,
+    "ttft_p50_s": 0.6572174206376076,
+    "ttft_p95_s": 4.573484010063112,
+    "tpot_p50_s": 0.059779681731015444,
+    "tpot_p95_s": 0.1736240399380525,
+    "request_p50_s": 1.9455058993771672,
+    "request_p95_s": 5.162808190099895,
+    "session_p50_s": 7.600288820452988,
+    "session_p95_s": 7.827528169378638,
+    "p95_request_sample_n": 9,
+    "p95_session_sample_n": 3
+  },
+  "quality": {
+    "passed": 9,
+    "total": 9,
+    "checks": [
+      {
+        "session": "A",
+        "turn": 1,
+        "expected_substrings": [
+          "ORANGE"
+        ],
+        "passed": true
+      },
+      {
+        "session": "A",
+        "turn": 2,
+        "expected_substrings": [
+          "ORANGE",
+          "42"
+        ],
+        "passed": true
+      },
+      {
+        "session": "A",
+        "turn": 3,
+        "expected_substrings": [
+          "ORANGE",
+          "42"
+        ],
+        "passed": true
+      },
+      {
+        "session": "B",
+        "turn": 1,
+        "expected_substrings": [
+          "PURPLE"
+        ],
+        "passed": true
+      },
+      {
+        "session": "B",
+        "turn": 2,
+        "expected_substrings": [
+          "PURPLE",
+          "42"
+        ],
+        "passed": true
+      },
+      {
+        "session": "B",
+        "turn": 3,
+        "expected_substrings": [
+          "PURPLE",
+          "42"
+        ],
+        "passed": true
+      },
+      {
+        "session": "C",
+        "turn": 1,
+        "expected_substrings": [
+          "SILVER"
+        ],
+        "passed": true
+      },
+      {
+        "session": "C",
+        "turn": 2,
+        "expected_substrings": [
+          "SILVER",
+          "42"
+        ],
+        "passed": true
+      },
+      {
+        "session": "C",
+        "turn": 3,
+        "expected_substrings": [
+          "SILVER",
+          "42"
+        ],
+        "passed": true
+      }
+    ]
+  },
+  "session_records": [
+    {
+      "session": "A",
+      "started_s": 4956705.95399368,
+      "ended_s": 4956713.5542825,
+      "completion_s": 7.600288820452988,
+      "requests": [
+        {
+          "session": "A",
+          "turn": 1,
+          "messages": [
+            {
+              "role": "system",
+              "content": "Answer briefly in plain text. Keep the session key. When a calculator tool result is given, copy that literal result without recalculating. Include both the session key and the tool result in every calculator answer. Do not repeat the question or context."
+            },
+            {
+              "role": "user",
+              "content": "Session A has key ORANGE. Session A has key ORANGE. Session A has key ORANGE. Session A has key ORANGE. Session A has key ORANGE. Session A has key ORANGE. Session A has key ORANGE. Session A has key ORANGE. Session A has key ORANGE. Session A has key ORANGE. Session A has key ORANGE. Session A has key ORANGE. Session A has key ORANGE. Session A has key ORANGE. Session A has key ORANGE. Session A has key ORANGE. \nWhat is the session key? /no_think"
+            }
+          ],
+          "output": "ORANGE",
+          "prompt_tokens": 190,
+          "completion_tokens": 3,
+          "request_start_s": 4956705.95399583,
+          "request_end_s": 4956706.4449178,
+          "request_latency_s": 0.49092196952551603,
+          "ttft_s": 0.17637381982058287,
+          "tpot_s": 0.1338468799367547,
+          "chunk_count": 2,
+          "finish_reason": "stop"
+        },
+        {
+          "session": "A",
+          "turn": 2,
+          "messages": [
+            {
+              "role": "system",
+              "content": "Answer briefly in plain text. Keep the session key. When a calculator tool result is given, copy that literal result without recalculating. Include both the session key and the tool result in every calculator answer. Do not repeat the question or context."
+            },
+            {
+              "role": "user",
+              "content": "Session A has key ORANGE. Session A has key ORANGE. Session A has key ORANGE. Session A has key ORANGE. Session A has key ORANGE. Session A has key ORANGE. Session A has key ORANGE. Session A has key ORANGE. Session A has key ORANGE. Session A has key ORANGE. Session A has key ORANGE. Session A has key ORANGE. Session A has key ORANGE. Session A has key ORANGE. Session A has key ORANGE. Session A has key ORANGE. \nWhat is the session key? /no_think"
+            },
+            {
+              "role": "assistant",
+              "content": "The session key is ORANGE."
+            },
+            {
+              "role": "user",
+              "content": "Calculator tool call: 17 + 25. The tool returned 42. Copy this result; do not recalculate. Reply with the session key and the tool result. /no_think"
+            }
+          ],
+          "output": "ORANGE, 42",
+          "prompt_tokens": 249,
+          "completion_tokens": 7,
+          "request_start_s": 4956706.49504336,
+          "request_end_s": 4956711.60867611,
+          "request_latency_s": 5.113632750697434,
+          "ttft_s": 4.442059869877994,
+          "tpot_s": 0.059779681731015444,
+          "chunk_count": 6,
+          "finish_reason": "stop"
+        },
+        {
+          "session": "A",
+          "turn": 3,
+          "messages": [
+            {
+              "role": "system",
+              "content": "Answer briefly in plain text. Keep the session key. When a calculator tool result is given, copy that literal result without recalculating. Include both the session key and the tool result in every calculator answer. Do not repeat the question or context."
+            },
+            {
+              "role": "user",
+              "content": "Session A has key ORANGE. Session A has key ORANGE. Session A has key ORANGE. Session A has key ORANGE. Session A has key ORANGE. Session A has key ORANGE. Session A has key ORANGE. Session A has key ORANGE. Session A has key ORANGE. Session A has key ORANGE. Session A has key ORANGE. Session A has key ORANGE. Session A has key ORANGE. Session A has key ORANGE. Session A has key ORANGE. Session A has key ORANGE. \nWhat is the session key? /no_think"
+            },
+            {
+              "role": "assistant",
+              "content": "The session key is ORANGE."
+            },
+            {
+              "role": "user",
+              "content": "Calculator tool call: 17 + 25. The tool returned 42. Copy this result; do not recalculate. Reply with the session key and the tool result. /no_think"
+            },
+            {
+              "role": "assistant",
+              "content": "The session key is ORANGE; the result is 42."
+            },
+            {
+              "role": "user",
+              "content": "Additional context: ORANGE, 42. Additional context: ORANGE, 42. Additional context: ORANGE, 42. Additional context: ORANGE, 42. Additional context: ORANGE, 42. Additional context: ORANGE, 42. Additional context: ORANGE, 42. Additional context: ORANGE, 42. Additional context: ORANGE, 42. Additional context: ORANGE, 42. Additional context: ORANGE, 42. Additional context: ORANGE, 42. Additional context: ORANGE, 42. Additional context: ORANGE, 42. Additional context: ORANGE, 42. Additional context: ORANGE, 42. Additional context: ORANGE, 42. Additional context: ORANGE, 42. Additional context: ORANGE, 42. Additional context: ORANGE, 42. \nSummarize the session key and calculator result. /no_think"
+            }
+          ],
+          "output": "Session Key: ORANGE; Calculator Result: 42.",
+          "prompt_tokens": 488,
+          "completion_tokens": 14,
+          "request_start_s": 4956711.6087292,
+          "request_end_s": 4956713.5542351,
+          "request_latency_s": 1.9455058993771672,
+          "ttft_s": 0.9443541197106242,
+          "tpot_s": 0.07343022768887189,
+          "chunk_count": 13,
+          "finish_reason": "stop"
+        }
+      ],
+      "tools": [
+        {
+          "tool": "calculator",
+          "expression": "17 + 25",
+          "fixed_result": "42",
+          "wait_s": 0.05005707032978535,
+          "simulated": true
+        }
+      ]
+    },
+    {
+      "session": "B",
+      "started_s": 4956705.95441711,
+      "ended_s": 4956713.46260549,
+      "completion_s": 7.50818837992847,
+      "requests": [
+        {
+          "session": "B",
+          "turn": 1,
+          "messages": [
+            {
+              "role": "system",
+              "content": "Answer briefly in plain text. Keep the session key. When a calculator tool result is given, copy that literal result without recalculating. Include both the session key and the tool result in every calculator answer. Do not repeat the question or context."
+            },
+            {
+              "role": "user",
+              "content": "Session B has key PURPLE. Session B has key PURPLE. Session B has key PURPLE. Session B has key PURPLE. Session B has key PURPLE. Session B has key PURPLE. Session B has key PURPLE. Session B has key PURPLE. Session B has key PURPLE. Session B has key PURPLE. Session B has key PURPLE. Session B has key PURPLE. Session B has key PURPLE. Session B has key PURPLE. Session B has key PURPLE. Session B has key PURPLE. \nWhat is the session key? /no_think"
+            }
+          ],
+          "output": "PURPLE",
+          "prompt_tokens": 190,
+          "completion_tokens": 3,
+          "request_start_s": 4956705.954419,
+          "request_end_s": 4956706.44502244,
+          "request_latency_s": 0.4906034395098686,
+          "ttft_s": 0.3460880499333143,
+          "tpot_s": 0.048814049921929836,
+          "chunk_count": 2,
+          "finish_reason": "stop"
+        },
+        {
+          "session": "B",
+          "turn": 2,
+          "messages": [
+            {
+              "role": "system",
+              "content": "Answer briefly in plain text. Keep the session key. When a calculator tool result is given, copy that literal result without recalculating. Include both the session key and the tool result in every calculator answer. Do not repeat the question or context."
+            },
+            {
+              "role": "user",
+              "content": "Session B has key PURPLE. Session B has key PURPLE. Session B has key PURPLE. Session B has key PURPLE. Session B has key PURPLE. Session B has key PURPLE. Session B has key PURPLE. Session B has key PURPLE. Session B has key PURPLE. Session B has key PURPLE. Session B has key PURPLE. Session B has key PURPLE. Session B has key PURPLE. Session B has key PURPLE. Session B has key PURPLE. Session B has key PURPLE. \nWhat is the session key? /no_think"
+            },
+            {
+              "role": "assistant",
+              "content": "The session key is PURPLE."
+            },
+            {
+              "role": "user",
+              "content": "Calculator tool call: 19 + 23. The tool returned 42. Copy this result; do not recalculate. Reply with the session key and the tool result. /no_think"
+            }
+          ],
+          "output": "PURPLE/42",
+          "prompt_tokens": 249,
+          "completion_tokens": 6,
+          "request_start_s": 4956706.49523348,
+          "request_end_s": 4956711.29647554,
+          "request_latency_s": 4.801242060028017,
+          "ttft_s": 4.573484010063112,
+          "tpot_s": 0.03651572410017252,
+          "chunk_count": 5,
+          "finish_reason": "stop"
+        },
+        {
+          "session": "B",
+          "turn": 3,
+          "messages": [
+            {
+              "role": "system",
+              "content": "Answer briefly in plain text. Keep the session key. When a calculator tool result is given, copy that literal result without recalculating. Include both the session key and the tool result in every calculator answer. Do not repeat the question or context."
+            },
+            {
+              "role": "user",
+              "content": "Session B has key PURPLE. Session B has key PURPLE. Session B has key PURPLE. Session B has key PURPLE. Session B has key PURPLE. Session B has key PURPLE. Session B has key PURPLE. Session B has key PURPLE. Session B has key PURPLE. Session B has key PURPLE. Session B has key PURPLE. Session B has key PURPLE. Session B has key PURPLE. Session B has key PURPLE. Session B has key PURPLE. Session B has key PURPLE. \nWhat is the session key? /no_think"
+            },
+            {
+              "role": "assistant",
+              "content": "The session key is PURPLE."
+            },
+            {
+              "role": "user",
+              "content": "Calculator tool call: 19 + 23. The tool returned 42. Copy this result; do not recalculate. Reply with the session key and the tool result. /no_think"
+            },
+            {
+              "role": "assistant",
+              "content": "The session key is PURPLE; the result is 42."
+            },
+            {
+              "role": "user",
+              "content": "Additional context: PURPLE, 42. Additional context: PURPLE, 42. Additional context: PURPLE, 42. Additional context: PURPLE, 42. Additional context: PURPLE, 42. Additional context: PURPLE, 42. Additional context: PURPLE, 42. Additional context: PURPLE, 42. Additional context: PURPLE, 42. Additional context: PURPLE, 42. Additional context: PURPLE, 42. Additional context: PURPLE, 42. Additional context: PURPLE, 42. Additional context: PURPLE, 42. Additional context: PURPLE, 42. Additional context: PURPLE, 42. Additional context: PURPLE, 42. Additional context: PURPLE, 42. Additional context: PURPLE, 42. Additional context: PURPLE, 42. \nSummarize the session key and calculator result. /no_think"
+            }
+          ],
+          "output": "Session Key: PURPLE; Calculator Result: 42.",
+          "prompt_tokens": 488,
+          "completion_tokens": 14,
+          "request_start_s": 4956711.29652793,
+          "request_end_s": 4956713.46255745,
+          "request_latency_s": 2.1660295203328133,
+          "ttft_s": 0.7601250503212214,
+          "tpot_s": 0.10458657460717055,
+          "chunk_count": 13,
+          "finish_reason": "stop"
+        }
+      ],
+      "tools": [
+        {
+          "tool": "calculator",
+          "expression": "19 + 23",
+          "fixed_result": "42",
+          "wait_s": 0.05016179941594601,
+          "simulated": true
+        }
+      ]
+    },
+    {
+      "session": "C",
+      "started_s": 4956705.95493477,
+      "ended_s": 4956713.78246294,
+      "completion_s": 7.827528169378638,
+      "requests": [
+        {
+          "session": "C",
+          "turn": 1,
+          "messages": [
+            {
+              "role": "system",
+              "content": "Answer briefly in plain text. Keep the session key. When a calculator tool result is given, copy that literal result without recalculating. Include both the session key and the tool result in every calculator answer. Do not repeat the question or context."
+            },
+            {
+              "role": "user",
+              "content": "Session C has key SILVER. Session C has key SILVER. Session C has key SILVER. Session C has key SILVER. Session C has key SILVER. Session C has key SILVER. Session C has key SILVER. Session C has key SILVER. Session C has key SILVER. Session C has key SILVER. Session C has key SILVER. Session C has key SILVER. Session C has key SILVER. Session C has key SILVER. Session C has key SILVER. Session C has key SILVER. \nWhat is the session key? /no_think"
+            }
+          ],
+          "output": "SILVER",
+          "prompt_tokens": 190,
+          "completion_tokens": 4,
+          "request_start_s": 4956705.95493654,
+          "request_end_s": 4956711.11774473,
+          "request_latency_s": 5.162808190099895,
+          "ttft_s": 0.6572174206376076,
+          "tpot_s": 0.030088470006982487,
+          "chunk_count": 3,
+          "finish_reason": "stop"
+        },
+        {
+          "session": "C",
+          "turn": 2,
+          "messages": [
+            {
+              "role": "system",
+              "content": "Answer briefly in plain text. Keep the session key. When a calculator tool result is given, copy that literal result without recalculating. Include both the session key and the tool result in every calculator answer. Do not repeat the question or context."
+            },
+            {
+              "role": "user",
+              "content": "Session C has key SILVER. Session C has key SILVER. Session C has key SILVER. Session C has key SILVER. Session C has key SILVER. Session C has key SILVER. Session C has key SILVER. Session C has key SILVER. Session C has key SILVER. Session C has key SILVER. Session C has key SILVER. Session C has key SILVER. Session C has key SILVER. Session C has key SILVER. Session C has key SILVER. Session C has key SILVER. \nWhat is the session key? /no_think"
+            },
+            {
+              "role": "assistant",
+              "content": "The session key is SILVER."
+            },
+            {
+              "role": "user",
+              "content": "Calculator tool call: 20 + 22. The tool returned 42. Copy this result; do not recalculate. Reply with the session key and the tool result. /no_think"
+            }
+          ],
+          "output": "SILVER 42",
+          "prompt_tokens": 249,
+          "completion_tokens": 7,
+          "request_start_s": 4956711.1678746,
+          "request_end_s": 4956712.64683972,
+          "request_latency_s": 1.4789651203900576,
+          "ttft_s": 0.3901665201410651,
+          "tpot_s": 0.1736240399380525,
+          "chunk_count": 6,
+          "finish_reason": "stop"
+        },
+        {
+          "session": "C",
+          "turn": 3,
+          "messages": [
+            {
+              "role": "system",
+              "content": "Answer briefly in plain text. Keep the session key. When a calculator tool result is given, copy that literal result without recalculating. Include both the session key and the tool result in every calculator answer. Do not repeat the question or context."
+            },
+            {
+              "role": "user",
+              "content": "Session C has key SILVER. Session C has key SILVER. Session C has key SILVER. Session C has key SILVER. Session C has key SILVER. Session C has key SILVER. Session C has key SILVER. Session C has key SILVER. Session C has key SILVER. Session C has key SILVER. Session C has key SILVER. Session C has key SILVER. Session C has key SILVER. Session C has key SILVER. Session C has key SILVER. Session C has key SILVER. \nWhat is the session key? /no_think"
+            },
+            {
+              "role": "assistant",
+              "content": "The session key is SILVER."
+            },
+            {
+              "role": "user",
+              "content": "Calculator tool call: 20 + 22. The tool returned 42. Copy this result; do not recalculate. Reply with the session key and the tool result. /no_think"
+            },
+            {
+              "role": "assistant",
+              "content": "The session key is SILVER; the result is 42."
+            },
+            {
+              "role": "user",
+              "content": "Additional context: SILVER, 42. Additional context: SILVER, 42. Additional context: SILVER, 42. Additional context: SILVER, 42. Additional context: SILVER, 42. Additional context: SILVER, 42. Additional context: SILVER, 42. Additional context: SILVER, 42. Additional context: SILVER, 42. Additional context: SILVER, 42. Additional context: SILVER, 42. Additional context: SILVER, 42. Additional context: SILVER, 42. Additional context: SILVER, 42. Additional context: SILVER, 42. Additional context: SILVER, 42. Additional context: SILVER, 42. Additional context: SILVER, 42. Additional context: SILVER, 42. Additional context: SILVER, 42. \nSummarize the session key and calculator result. /no_think"
+            }
+          ],
+          "output": "Session key: SILVER; Calculator result: 42.",
+          "prompt_tokens": 488,
+          "completion_tokens": 14,
+          "request_start_s": 4956712.64688746,
+          "request_end_s": 4956713.78241732,
+          "request_latency_s": 1.1355298599228263,
+          "ttft_s": 0.533105350099504,
+          "tpot_s": 0.042807795393925444,
+          "chunk_count": 13,
+          "finish_reason": "stop"
+        }
+      ],
+      "tools": [
+        {
+          "tool": "calculator",
+          "expression": "20 + 22",
+          "fixed_result": "42",
+          "wait_s": 0.0500603299587965,
+          "simulated": true
+        }
+      ]
+    }
+  ]
+}

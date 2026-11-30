@@ -58,6 +58,7 @@ def _extend_op(request_ids, num_extends, input_lengths, extend_prefix_lens):
         request_ids=request_ids,
         input_lengths=input_lengths,
         extend_prefix_lens=extend_prefix_lens,
+        extend_replay_lens=[0] * num_extends,
         num_extends=lambda: num_extends,
     )
 
@@ -107,8 +108,16 @@ def test_extend_round_counts_cached_tokens_once_per_request():
         logger.log_dispatch(op, STATS)
 
     assert messages == [
+        "[PrefillBoundary] request=a start=4 replay=0 "
+        "replay_range=[4,4) forward_range=[4,14)",
+        "[PrefillBoundary] request=b start=6 replay=0 "
+        "replay_range=[6,6) forward_range=[6,26)",
         "Prefill batch. #dp-rank: 2, #new-seq: 2, #new-token: 30, #cached-token: 10, "
         "#running-req: 2, #queue-req: 7",
+        "[PrefillBoundary] request=a start=4 replay=0 "
+        "replay_range=[4,4) forward_range=[4,14)",
+        "[PrefillBoundary] request=b start=6 replay=0 "
+        "replay_range=[6,6) forward_range=[6,26)",
         "Prefill batch. #dp-rank: 2, #new-seq: 2, #new-token: 30, #cached-token: 0, "
         "#running-req: 2, #queue-req: 7",
     ]
@@ -122,8 +131,10 @@ def test_mixed_round_is_labelled_mix():
         logger.log_dispatch(op, STATS)
 
     assert messages == [
+        "[PrefillBoundary] request=a start=4 replay=0 "
+        "replay_range=[4,4) forward_range=[4,14)",
         "Mix batch. #dp-rank: 2, #new-seq: 1, #new-token: 12, #cached-token: 4, "
-        "#running-req: 3, #queue-req: 7"
+        "#running-req: 3, #queue-req: 7",
     ]
 
 
@@ -325,7 +336,9 @@ def test_pd_prefill_line_queues_bootstrapping_requests():
         logger.log_dispatch(_extend_op(["a"], 1, [10], [0]), STATS)
 
     assert messages == [
+        "[PrefillBoundary] request=a start=0 replay=0 "
+        "replay_range=[0,0) forward_range=[0,10)",
         "Prefill batch. #dp-rank: 2, #new-seq: 1, #new-token: 10, "
         "#cached-token: 0, #running-req: 1, #queue-req: 16"
-        ", #req-state(bootstrap/prefill/remote-prefill/decode/pd-pinned): 9/1/0/0/1"
+        ", #req-state(bootstrap/prefill/remote-prefill/decode/pd-pinned): 9/1/0/0/1",
     ]

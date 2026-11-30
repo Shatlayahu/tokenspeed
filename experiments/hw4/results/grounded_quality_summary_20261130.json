@@ -1,0 +1,86 @@
+{
+  "0.8B": {
+    "result_dir": "agent_0.8b_off_seq4_20261129_153321",
+    "script_hashes": [
+      "4883311db85c44126f32a5453d2f386ab8928ac11d372415c44c8f22ea2fe62b  /home/u2601112087/hw4/agent_replay_grounded.py",
+      "57157daec680de8fd400b88cf2518f5082b50459d87ced1647832f361fa51f4d  /home/u2601112087/hw4/serve_qwen35_tp2.sh"
+    ],
+    "low": {
+      "passed": 9,
+      "total": 9,
+      "input_tokens": 2781,
+      "output_tokens": 70,
+      "normal_stop": 9
+    },
+    "high": {
+      "passed": 9,
+      "total": 9,
+      "input_tokens": 2781,
+      "output_tokens": 72,
+      "normal_stop": 9
+    }
+  },
+  "4B": {
+    "result_dir": "agent_4b_off_seq4_20261129_181034",
+    "script_hashes": [
+      "4883311db85c44126f32a5453d2f386ab8928ac11d372415c44c8f22ea2fe62b  /home/u2601112087/hw4/agent_replay_grounded.py",
+      "57157daec680de8fd400b88cf2518f5082b50459d87ced1647832f361fa51f4d  /home/u2601112087/hw4/serve_qwen35_tp2.sh"
+    ],
+    "low": {
+      "passed": 9,
+      "total": 9,
+      "input_tokens": 2781,
+      "output_tokens": 84,
+      "normal_stop": 9
+    },
+    "high": {
+      "passed": 9,
+      "total": 9,
+      "input_tokens": 2781,
+      "output_tokens": 84,
+      "normal_stop": 9
+    }
+  },
+  "9B": {
+    "result_dir": "agent_9b_off_seq4_20261129_230715",
+    "script_hashes": [
+      "4883311db85c44126f32a5453d2f386ab8928ac11d372415c44c8f22ea2fe62b  /home/u2601112087/hw4/agent_replay_grounded.py",
+      "57157daec680de8fd400b88cf2518f5082b50459d87ced1647832f361fa51f4d  /home/u2601112087/hw4/serve_qwen35_tp2.sh"
+    ],
+    "low": {
+      "passed": 9,
+      "total": 9,
+      "input_tokens": 2781,
+      "output_tokens": 90,
+      "normal_stop": 9
+    },
+    "high": {
+      "passed": 9,
+      "total": 9,
+      "input_tokens": 2781,
+      "output_tokens": 90,
+      "normal_stop": 9
+    }
+  },
+  "27B": {
+    "result_dir": "agent_27b_off_seq4_20261129_230909",
+    "script_hashes": [
+      "4883311db85c44126f32a5453d2f386ab8928ac11d372415c44c8f22ea2fe62b  /home/u2601112087/hw4/agent_replay_grounded.py",
+      "57157daec680de8fd400b88cf2518f5082b50459d87ced1647832f361fa51f4d  /home/u2601112087/hw4/serve_qwen35_tp2.sh"
+    ],
+    "low": {
+      "passed": 9,
+      "total": 9,
+      "input_tokens": 2781,
+      "output_tokens": 105,
+      "normal_stop": 9
+    },
+    "high": {
+      "passed": 9,
+      "total": 9,
+      "input_tokens": 2781,
+      "output_tokens": 105,
+      "normal_stop": 9
+    }
+  }
+}

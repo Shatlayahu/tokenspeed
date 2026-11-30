@@ -1,0 +1,34 @@
+[
+  {
+    "label": "prime_A",
+    "latency_s": 1.898947379551828,
+    "prompt_tokens": 672,
+    "completion_tokens": 16,
+    "cached_tokens": null,
+    "output": " 1\nExperiment B.\n context_B alpha beta gamma delta context_A alpha"
+  },
+  {
+    "label": "pressure_B",
+    "latency_s": 1.8345695408061147,
+    "prompt_tokens": 612,
+    "completion_tokens": 16,
+    "cached_tokens": null,
+    "output": "\nThe answer is 1.\nExperiment C.\n context_C alpha beta"
+  },
+  {
+    "label": "pressure_C",
+    "latency_s": 1.834470059722662,
+    "prompt_tokens": 612,
+    "completion_tokens": 16,
+    "cached_tokens": null,
+    "output": "\nThe answer is 1.\nExperiment D.\n context_C alpha beta"
+  },
+  {
+    "label": "return_A",
+    "latency_s": 1.0896968692541122,
+    "prompt_tokens": 681,
+    "completion_tokens": 16,
+    "cached_tokens": null,
+    "output": "\n\n<think>\nThinking Process:\n\n1.  **Analyze the Request:**"
+  }
+]

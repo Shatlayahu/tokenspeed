@@ -1,11 +1,9 @@
 #!/usr/bin/env python3
 """GDN recurrent-state isolation test for Ascend NPU."""
 
+import standalone_gdn_ascend as base
 import torch
 import torch_npu  # noqa: F401
-
-import standalone_gdn_ascend as base
-
 
 DEVICE = base.DEVICE
 DTYPE = base.DTYPE
@@ -28,42 +26,59 @@ def make_sequence():
     """Create one independent request sequence."""
     return {
         "q": torch.randn(
-            1, STEPS, NUM_Q_HEADS, HEAD_DIM,
-            device=DEVICE, dtype=DTYPE,
+            1,
+            STEPS,
+            NUM_Q_HEADS,
+            HEAD_DIM,
+            device=DEVICE,
+            dtype=DTYPE,
         ),
         "k": torch.randn(
-            1, STEPS, NUM_Q_HEADS, HEAD_DIM,
-            device=DEVICE, dtype=DTYPE,
+            1,
+            STEPS,
+            NUM_Q_HEADS,
+            HEAD_DIM,
+            device=DEVICE,
+            dtype=DTYPE,
         ),
         "v": torch.randn(
-            1, STEPS, NUM_V_HEADS, HEAD_DIM,
-            device=DEVICE, dtype=DTYPE,
-        ) * 0.5,
+            1,
+            STEPS,
+            NUM_V_HEADS,
+            HEAD_DIM,
+            device=DEVICE,
+            dtype=DTYPE,
+        )
+        * 0.5,
         "a": torch.randn(
-            1, STEPS, NUM_V_HEADS,
-            device=DEVICE, dtype=torch.float32,
+            1,
+            STEPS,
+            NUM_V_HEADS,
+            device=DEVICE,
+            dtype=torch.float32,
         ),
         "b": torch.randn(
-            1, STEPS, NUM_V_HEADS,
-            device=DEVICE, dtype=torch.float32,
+            1,
+            STEPS,
+            NUM_V_HEADS,
+            device=DEVICE,
+            dtype=torch.float32,
         ),
     }
 
 
 def run_token(pool, seq, t, row, A_log, dt_bias, scale):
     """Execute one decode step and update the selected state row."""
-    indices = torch.tensor(
-        [row], device=DEVICE, dtype=torch.int32
-    )
+    indices = torch.tensor([row], device=DEVICE, dtype=torch.int32)
 
     out = base.gdn_decode_step(
-        seq["q"][:, t:t + 1].contiguous(),
-        seq["k"][:, t:t + 1].contiguous(),
-        seq["v"][:, t:t + 1].contiguous(),
+        seq["q"][:, t : t + 1].contiguous(),
+        seq["k"][:, t : t + 1].contiguous(),
+        seq["v"][:, t : t + 1].contiguous(),
         A_log=A_log,
-        a=seq["a"][:, t:t + 1].contiguous(),
+        a=seq["a"][:, t : t + 1].contiguous(),
         dt_bias=dt_bias,
-        b=seq["b"][:, t:t + 1].contiguous(),
+        b=seq["b"][:, t : t + 1].contiguous(),
         initial_state=pool,
         initial_state_indices=indices,
         scale=scale,
@@ -80,9 +95,7 @@ def run_sequence(pool, seq, row, A_log, dt_bias, scale):
     outputs = []
 
     for t in range(STEPS):
-        outputs.append(
-            run_token(pool, seq, t, row, A_log, dt_bias, scale)
-        )
+        outputs.append(run_token(pool, seq, t, row, A_log, dt_bias, scale))
 
     return (
         torch.stack(outputs, dim=1),
@@ -96,13 +109,9 @@ def assert_same(name, actual, expected):
     expected_cpu = expected.detach().cpu()
 
     if not torch.equal(actual_cpu, expected_cpu):
-        diff = (
-            actual_cpu.float() - expected_cpu.float()
-        ).abs().max().item()
+        diff = (actual_cpu.float() - expected_cpu.float()).abs().max().item()
 
-        raise AssertionError(
-            f"{name} changed unexpectedly; max_abs_diff={diff:.8g}"
-        )
+        raise AssertionError(f"{name} changed unexpectedly; max_abs_diff={diff:.8g}")
 
     print(f"PASS: {name} unchanged", flush=True)
 
@@ -133,41 +142,36 @@ def test_gdn_state_isolation(state_dtype):
 
     torch.manual_seed(20261026)
 
-    scale = float(HEAD_DIM ** -0.5)
+    scale = float(HEAD_DIM**-0.5)
 
     # A and B have different token sequences.
     seq_a = make_sequence()
     seq_b = make_sequence()
 
-    A_log = torch.randn(
-        NUM_V_HEADS, device=DEVICE, dtype=torch.float32
-    )
-    dt_bias = torch.randn(
-        NUM_V_HEADS, device=DEVICE, dtype=torch.float32
-    )
+    A_log = torch.randn(NUM_V_HEADS, device=DEVICE, dtype=torch.float32)
+    dt_bias = torch.randn(NUM_V_HEADS, device=DEVICE, dtype=torch.float32)
 
     # All scenarios start with exactly the same state pool.
-    initial_pool = torch.randn(
-        POOL_SIZE,
-        NUM_V_HEADS,
-        HEAD_DIM,
-        HEAD_DIM,
-        device=DEVICE,
-        dtype=state_dtype,
-    ) * 0.02
+    initial_pool = (
+        torch.randn(
+            POOL_SIZE,
+            NUM_V_HEADS,
+            HEAD_DIM,
+            HEAD_DIM,
+            device=DEVICE,
+            dtype=state_dtype,
+        )
+        * 0.02
+    )
 
     # ---------------------------------------------------------
     # 1. Independent baselines
     # ---------------------------------------------------------
     pool_a = initial_pool.clone()
-    ref_a_out, ref_a_state = run_sequence(
-        pool_a, seq_a, ROW_A, A_log, dt_bias, scale
-    )
+    ref_a_out, ref_a_state = run_sequence(pool_a, seq_a, ROW_A, A_log, dt_bias, scale)
 
     pool_b = initial_pool.clone()
-    ref_b_out, ref_b_state = run_sequence(
-        pool_b, seq_b, ROW_B, A_log, dt_bias, scale
-    )
+    ref_b_out, ref_b_state = run_sequence(pool_b, seq_b, ROW_B, A_log, dt_bias, scale)
 
     # ---------------------------------------------------------
     # 2. Interleaved execution: A -> B -> A
@@ -177,8 +181,13 @@ def test_gdn_state_isolation(state_dtype):
     # A executes its first token.
     a_outputs = [
         run_token(
-            interleaved_pool, seq_a, 0,
-            ROW_A, A_log, dt_bias, scale,
+            interleaved_pool,
+            seq_a,
+            0,
+            ROW_A,
+            A_log,
+            dt_bias,
+            scale,
         )
     ]
 
@@ -197,8 +206,13 @@ def test_gdn_state_isolation(state_dtype):
     for t in range(STEPS):
         b_outputs.append(
             run_token(
-                interleaved_pool, seq_b, t,
-                ROW_B, A_log, dt_bias, scale,
+                interleaved_pool,
+                seq_b,
+                t,
+                ROW_B,
+                A_log,
+                dt_bias,
+                scale,
             )
         )
 
@@ -213,8 +227,13 @@ def test_gdn_state_isolation(state_dtype):
     for t in range(1, STEPS):
         a_outputs.append(
             run_token(
-                interleaved_pool, seq_a, t,
-                ROW_A, A_log, dt_bias, scale,
+                interleaved_pool,
+                seq_a,
+                t,
+                ROW_A,
+                A_log,
+                dt_bias,
+                scale,
             )
         )
 

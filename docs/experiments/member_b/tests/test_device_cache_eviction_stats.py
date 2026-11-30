@@ -9,10 +9,10 @@ import pytest
 ts = pytest.importorskip("tokenspeed_scheduler")
 
 from tokenspeed.runtime.engine.scheduler_utils import (
-    make_config,
     advance_scheduler,
-    make_extend_result_event,
     cache_ops_from_plan,
+    make_config,
+    make_extend_result_event,
 )
 
 
@@ -35,30 +35,31 @@ def test_host_capacity_eviction_and_miss():
         ),
     ]
 
-    scheduler = ts.Scheduler(make_config(
-        num_device_pages=32,
-        max_scheduled_tokens=1024,
-        max_batch_size=1,
-        prefix_granularity=PAGE,
-        num_host_pages=HOST_BLOCKS + 1,
-        disable_l2_cache=False,
-        enable_l3_storage=False,
-        role="fused",
-        num_snapshot_pages=1,
-        max_retracted_requests=0,
-        l3_prefetch_min_pages=0,
-        disable_prefix_cache=False,
-        cache_groups=groups,
-        prefix_replay_tokens=0,
-    ))
+    scheduler = ts.Scheduler(
+        make_config(
+            num_device_pages=32,
+            max_scheduled_tokens=1024,
+            max_batch_size=1,
+            prefix_granularity=PAGE,
+            num_host_pages=HOST_BLOCKS + 1,
+            disable_l2_cache=False,
+            enable_l3_storage=False,
+            role="fused",
+            num_snapshot_pages=1,
+            max_retracted_requests=0,
+            l3_prefetch_min_pages=0,
+            disable_prefix_cache=False,
+            cache_groups=groups,
+            prefix_replay_tokens=0,
+        )
+    )
 
     def stats(label):
         cached = scheduler.host_pool_cached_blocks()
         free = scheduler.host_pool_free_blocks()
 
         print(
-            f"{label}: cached={cached}, free={free}, "
-            f"capacity={HOST_BLOCKS}",
+            f"{label}: cached={cached}, free={free}, " f"capacity={HOST_BLOCKS}",
             flush=True,
         )
 
@@ -93,9 +94,7 @@ def test_host_capacity_eviction_and_miss():
         submit(request_id, tokens)
 
         prefill = scheduler.next_execution_plan()
-        batches = [
-            op for op in prefill.forward if op.request_ids
-        ]
+        batches = [op for op in prefill.forward if op.request_ids]
         assert len(batches) == 1
         assert list(batches[0].input_lengths) == [len(tokens)]
 
@@ -141,9 +140,7 @@ def test_host_capacity_eviction_and_miss():
     submit("A_again", base + suffix)
 
     plan = scheduler.next_execution_plan()
-    batches = [
-        op for op in plan.forward if op.request_ids
-    ]
+    batches = [op for op in plan.forward if op.request_ids]
     assert len(batches) == 1
 
     batch = batches[0]
@@ -151,8 +148,7 @@ def test_host_capacity_eviction_and_miss():
     to_compute = int(list(batch.input_lengths)[0])
 
     loadbacks = [
-        op for op in cache_ops_from_plan(plan)
-        if isinstance(op, ts.Cache.LoadBackOp)
+        op for op in cache_ops_from_plan(plan) if isinstance(op, ts.Cache.LoadBackOp)
     ]
 
     print("A original prefix:", len(base))
@@ -178,7 +174,9 @@ def test_host_capacity_eviction_and_miss():
     print("Device evictions:", scheduler.device_cache_evictions())
 
     assert scheduler.device_cache_hits() + scheduler.device_cache_misses() == 10
-    assert scheduler.device_cache_evictions() > 0, 'Device capacity eviction not triggered'
+    assert (
+        scheduler.device_cache_evictions() > 0
+    ), "Device capacity eviction not triggered"
 
     # Explicit L1 clears must not inflate capacity-eviction counts.
     # This test does NOT yet establish that pressure evictions increment.

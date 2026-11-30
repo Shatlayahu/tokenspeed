@@ -329,15 +329,8 @@ Scheduler::FirstChunkOutcome Scheduler::schedulePrefillFirstChunk(ExecutionPlan&
             "device_state_boundary={} host_state_boundary={} "
             "device_kv_boundary={} host_kv_boundary={} "
             "resume_boundary={} kv_boundary={} junction={}",
-            request->Id(),
-            match.probe.device.num_common_tokens,
-            match.probe.host.num_common_tokens,
-            match.probe.device.kv_tokens,
-            match.probe.host.kv_tokens,
-            hit_tokens,
-            kv_tokens,
-            junction_tokens
-        );
+            request->Id(), match.probe.device.num_common_tokens, match.probe.host.num_common_tokens,
+            match.probe.device.kv_tokens, match.probe.host.kv_tokens, hit_tokens, kv_tokens, junction_tokens);
     }
     _assert(junction_tokens == 0 || junction_tokens < request->PrefillSize(),
             "a junction lies inside the unmatched prompt");

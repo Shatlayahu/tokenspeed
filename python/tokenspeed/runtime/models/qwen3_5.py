@@ -1217,8 +1217,7 @@ class Qwen3_5ForCausalLM(nn.Module):
                     input_dim = getattr(param, "input_dim", None)
 
                     local_size = (
-                        param.shape[input_dim]
-                        if input_dim is not None else None
+                        param.shape[input_dim] if input_dim is not None else None
                     )
                     start = (
                         rank * local_size

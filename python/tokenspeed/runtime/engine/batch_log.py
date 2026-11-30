@@ -155,6 +155,15 @@ class BatchLogger:
 
         if self._cache_stats is not None:
             logger.info(
+                "Device Pool Stats: total_lcm=%d used_lcm=%d "
+                "empty_lcm=%d available_lcm=%d active_lcm=%d",
+                stats["device_total_blocks"],
+                stats["device_total_blocks"] - stats["device_empty_blocks"],
+                stats["device_empty_blocks"],
+                stats["device_available_blocks"],
+                stats["device_active_blocks"],
+            )
+            logger.info(
                 "Host Cache Stats: total_lcm=%d used_lcm=%d "
                 "free_lcm=%d cached_entries=%d pinned_entries=%d evictions=%d",
                 stats["host_total_blocks"],
@@ -167,7 +176,9 @@ class BatchLogger:
             hits, misses, evictions = self._cache_stats()
             logger.info(
                 "Device Cache Stats: hits=%d, misses=%d, evictions=%d",
-                hits, misses, evictions,
+                hits,
+                misses,
+                evictions,
             )
 
     def _log_extend(self, forward_op, num_extends: int, bs: int, stats: dict) -> None:
@@ -196,9 +207,13 @@ class BatchLogger:
             logger.info(
                 "[PrefillBoundary] request=%s start=%d replay=%d "
                 "replay_range=[%d,%d) forward_range=[%d,%d)",
-                rid, start, replay,
-                start, start + replay,
-                start, start + length,
+                rid,
+                start,
+                replay,
+                start,
+                start + replay,
+                start,
+                start + length,
             )
 
         logger.info(

@@ -143,6 +143,7 @@ class CacheOpHooks:
         for op in cache_ops_from_plan(execution_plan):
             if isinstance(op, (SnapshotOp, RestoreOp)):
                 import os
+
                 if os.environ.get("TS_RETRACTION_TRACE") == "1":
                     logger.info(
                         "[RetractionE2E] phase=submit rank=%d kind=%s "
@@ -213,11 +214,10 @@ class CacheOpHooks:
         for payload in ready_payloads:
             e = cache_event_from_payload(payload)
             import os
-            if (
-                os.environ.get("TS_RETRACTION_TRACE") == "1"
-                and type(e).__name__ in (
-                    "SnapshotDoneEvent", "RestoreDoneEvent"
-                )
+
+            if os.environ.get("TS_RETRACTION_TRACE") == "1" and type(e).__name__ in (
+                "SnapshotDoneEvent",
+                "RestoreDoneEvent",
             ):
                 logger.info(
                     "[RetractionE2E] phase=ack rank=%d kind=%s op_id=%s",

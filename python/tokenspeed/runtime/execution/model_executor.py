@@ -2088,7 +2088,10 @@ class ModelExecutor:
                 logger.info(
                     "[TPBoundary] request=%s start=%d replay=%d length=%d end=%d",
                     forward_op.request_ids[i],
-                    start, replay, length, start + length,
+                    start,
+                    replay,
+                    length,
+                    start + length,
                 )
         replay_timing_enabled = os.environ.get("TS_LOG_REPLAY_TIMING") == "1"
         replay_rows = [
@@ -2341,9 +2344,7 @@ class ModelExecutor:
                         replay_start_event = self.device_module.Event(
                             enable_timing=True
                         )
-                        replay_end_event = self.device_module.Event(
-                            enable_timing=True
-                        )
+                        replay_end_event = self.device_module.Event(enable_timing=True)
                         replay_start_event.record(self.execution_stream)
 
                     (
@@ -2394,9 +2395,12 @@ class ModelExecutor:
                                 "forward_gpu_ms=%.3f "
                                 "timing_scope=batch_forward_including_replay",
                                 rid,
-                                start, start + replay,
-                                start, start + length,
-                                replay, replay_batch_tokens,
+                                start,
+                                start + replay,
+                                start,
+                                start + length,
+                                replay,
+                                replay_batch_tokens,
                                 forward_gpu_ms,
                             )
 

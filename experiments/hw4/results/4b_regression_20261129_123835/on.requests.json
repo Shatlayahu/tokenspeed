@@ -1,0 +1,34 @@
+[
+  {
+    "label": "prime_A",
+    "latency_s": 5.720265460200608,
+    "prompt_tokens": 672,
+    "completion_tokens": 16,
+    "cached_tokens": null,
+    "output": "\nThe answer is: alpha beta gamma delta\nExperiment B.\n context_A"
+  },
+  {
+    "label": "pressure_B",
+    "latency_s": 5.711383289657533,
+    "prompt_tokens": 612,
+    "completion_tokens": 16,
+    "cached_tokens": null,
+    "output": "\nThe answer is:\nThe answer is:\nThe answer is:\n"
+  },
+  {
+    "label": "pressure_C",
+    "latency_s": 1.7737725507467985,
+    "prompt_tokens": 612,
+    "completion_tokens": 16,
+    "cached_tokens": null,
+    "output": "\nThe answer is 1.\nThe answer is 1.\nStored"
+  },
+  {
+    "label": "return_A",
+    "latency_s": 4.321206090040505,
+    "prompt_tokens": 681,
+    "completion_tokens": 4,
+    "cached_tokens": null,
+    "output": "\n\nORANGE"
+  }
+]

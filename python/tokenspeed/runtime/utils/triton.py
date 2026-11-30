@@ -18,6 +18,6 @@
 # OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 # SOFTWARE.
 
-from tokenspeed_kernel._triton import triton, tl
+from tokenspeed_kernel._triton import tl, triton
 
 __all__ = ["tl", "triton"]

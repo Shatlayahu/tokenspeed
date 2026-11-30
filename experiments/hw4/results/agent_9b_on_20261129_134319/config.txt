@@ -1,0 +1,9 @@
+model=9b
+cache_mode=on
+gpu_memory_utilization=0.55
+devices=6,7
+max_model_len=4096
+max_total_tokens=16384
+max_num_seqs=4
+kvstore_ratio=4
+disable_autotune=1

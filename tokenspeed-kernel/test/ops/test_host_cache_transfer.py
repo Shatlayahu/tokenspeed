@@ -1359,9 +1359,7 @@ def test_layered_h2d_reuses_workspaces_after_delayed_flag_reset():
     reason="requires an Ascend NPU",
 )
 def test_cache_ranges_dma_round_trip_across_multiple_device_buffers_npu():
-    transfer_cache_ranges = (
-        _load_host_transfer_contract_module()._transfer_cache_ranges
-    )
+    transfer_cache_ranges = _load_host_transfer_contract_module()._transfer_cache_ranges
 
     first = torch.arange(64, dtype=torch.int32, device="npu:0").to(torch.uint8)
     second = torch.arange(48, dtype=torch.bfloat16, device="npu:0")
@@ -1438,11 +1436,7 @@ def test_block_transfer_round_trip_npu():
     device_buffers = []
 
     for size in sizes:
-        cpu_data = (
-            torch.arange(size, dtype=torch.int32)
-            .remainder(251)
-            .to(torch.uint8)
-        )
+        cpu_data = torch.arange(size, dtype=torch.int32).remainder(251).to(torch.uint8)
         device_data = torch.empty(
             size,
             dtype=torch.uint8,

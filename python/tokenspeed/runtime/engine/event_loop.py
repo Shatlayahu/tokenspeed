@@ -1070,6 +1070,10 @@ class EventLoop:
             "num_cached_pages": (
                 self._scheduler_cache_geometry.num_usable_pages - empty - active
             ),
+            "device_total_blocks": self._scheduler_cache_geometry.num_usable_pages,
+            "device_empty_blocks": empty,
+            "device_available_blocks": self.scheduler.available_lcm_blocks(),
+            "device_active_blocks": active,
             "num_queue_reqs": self.scheduler.waiting_size(),
             "host_total_blocks": self.scheduler.host_pool_total_blocks(),
             "host_cache_evictions": self.scheduler.host_cache_evictions(),

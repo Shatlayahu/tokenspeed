@@ -1,5 +1,8 @@
 default_stages: [pre-commit, pre-push, manual]
 
+# Preserve copied hardware logs byte-for-byte as experimental evidence.
+exclude: ^experiments/hw4/results/
+
 default_language_version:
   python: python3.12
 
@@ -31,10 +34,12 @@ repos:
     rev: 8.0.1
     hooks:
       - id: isort
+        exclude: ^experiments/hw4/scripts/
   - repo: https://github.com/psf/black
     rev: 26.3.1
     hooks:
       - id: black-jupyter
+        exclude: ^experiments/hw4/scripts/
   - repo: https://github.com/kynan/nbstripout
     rev: 0.9.1
     hooks:

@@ -1,0 +1,212 @@
+{
+  "model": "qwen3.5-0.8b",
+  "arrival": "high",
+  "workload": {
+    "sessions": 3,
+    "rounds_per_session": 3,
+    "tool": "fixed calculator result, simulated 0.05-second wait after turn 1",
+    "max_output_tokens_per_request": 16,
+    "sampling": "greedy, temperature=0, ignore_eos=true",
+    "next_turn_history": "fixed transcript; generated output is recorded but not fed back"
+  },
+  "summary": {
+    "requests": 9,
+    "sessions": 3,
+    "wall_s": 15.611378620378673,
+    "input_tokens": 2460,
+    "output_tokens": 144,
+    "input_tokens_per_s": 157.57737095612956,
+    "output_tokens_per_s": 9.224041226700265,
+    "model_request_wall_sum_s": 46.679210550151765,
+    "simulated_tool_wait_sum_s": 0.1503638904541731,
+    "ttft_p50_s": 4.4331358298659325,
+    "ttft_p95_s": 4.555045530200005,
+    "tpot_p50_s": 0.04821714734037717,
+    "tpot_p95_s": 0.3251457206904888,
+    "request_p50_s": 5.209750139154494,
+    "request_p95_s": 5.294433110393584,
+    "session_p50_s": 15.610240220092237,
+    "session_p95_s": 15.610453669913113,
+    "p95_request_sample_n": 9,
+    "p95_session_sample_n": 3
+  },
+  "session_records": [
+    {
+      "session": "A",
+      "started_s": 4949157.71251367,
+      "ended_s": 4949173.32296734,
+      "completion_s": 15.610453669913113,
+      "requests": [
+        {
+          "session": "A",
+          "turn": 1,
+          "prompt": "/no_think\nSession A key ORANGE. Keep this context. Session A key ORANGE. Keep this context. Session A key ORANGE. Keep this context. Session A key ORANGE. Keep this context. Session A key ORANGE. Keep this context. Session A key ORANGE. Keep this context. Session A key ORANGE. Keep this context. Session A key ORANGE. Keep this context. Session A key ORANGE. Keep this context. Session A key ORANGE. Keep this context. Session A key ORANGE. Keep this context. Session A key ORANGE. Keep this context. Session A key ORANGE. Keep this context. Session A key ORANGE. Keep this context. Session A key ORANGE. Keep this context. Session A key ORANGE. Keep this context. \nUser: What is the session key?\nAssistant:",
+          "output": " Session A key ORANGE. Keep this context.\nUser: What is the",
+          "prompt_tokens": 176,
+          "completion_tokens": 16,
+          "request_start_s": 4949157.71251556,
+          "request_end_s": 4949162.77022356,
+          "request_latency_s": 5.057707999832928,
+          "ttft_s": 4.37040224019438,
+          "tpot_s": 0.045756086645027,
+          "chunk_count": 16
+        },
+        {
+          "session": "A",
+          "turn": 2,
+          "prompt": "/no_think\nSession A key ORANGE. Keep this context. Session A key ORANGE. Keep this context. Session A key ORANGE. Keep this context. Session A key ORANGE. Keep this context. Session A key ORANGE. Keep this context. Session A key ORANGE. Keep this context. Session A key ORANGE. Keep this context. Session A key ORANGE. Keep this context. Session A key ORANGE. Keep this context. Session A key ORANGE. Keep this context. Session A key ORANGE. Keep this context. Session A key ORANGE. Keep this context. Session A key ORANGE. Keep this context. Session A key ORANGE. Keep this context. Session A key ORANGE. Keep this context. Session A key ORANGE. Keep this context. \nAssistant: I will use calculator.\nTool call: calculator(17 + 25)\nTool result: 42\nUser: State the calculator result and session key.\nAssistant:",
+          "output": " 42\nAssistant: I will use calculator.\nTool call: calculator",
+          "prompt_tokens": 206,
+          "completion_tokens": 16,
+          "request_start_s": 4949162.82040946,
+          "request_end_s": 4949168.11264912,
+          "request_latency_s": 5.292239660397172,
+          "ttft_s": 4.24114808999002,
+          "tpot_s": 0.06999745133022467,
+          "chunk_count": 16
+        },
+        {
+          "session": "A",
+          "turn": 3,
+          "prompt": "/no_think\nSession A key ORANGE. Keep this context. Session A key ORANGE. Keep this context. Session A key ORANGE. Keep this context. Session A key ORANGE. Keep this context. Session A key ORANGE. Keep this context. Session A key ORANGE. Keep this context. Session A key ORANGE. Keep this context. Session A key ORANGE. Keep this context. Session A key ORANGE. Keep this context. Session A key ORANGE. Keep this context. Session A key ORANGE. Keep this context. Session A key ORANGE. Keep this context. Session A key ORANGE. Keep this context. Session A key ORANGE. Keep this context. Session A key ORANGE. Keep this context. Session A key ORANGE. Keep this context. \nAssistant: I will use calculator.\nTool call: calculator(17 + 25)\nTool result: 42\nAssistant: The result is 42.\nContext extension for A: ORANGE 42. Context extension for A: ORANGE 42. Context extension for A: ORANGE 42. Context extension for A: ORANGE 42. Context extension for A: ORANGE 42. Context extension for A: ORANGE 42. Context extension for A: ORANGE 42. Context extension for A: ORANGE 42. Context extension for A: ORANGE 42. Context extension for A: ORANGE 42. Context extension for A: ORANGE 42. Context extension for A: ORANGE 42. Context extension for A: ORANGE 42. Context extension for A: ORANGE 42. Context extension for A: ORANGE 42. Context extension for A: ORANGE 42. Context extension for A: ORANGE 42. Context extension for A: ORANGE 42. Context extension for A: ORANGE 42. Context extension for A: ORANGE 42. \nUser: Summarize the session key and result.\nAssistant:",
+          "output": " The result is 42.\nContext extension for A: ORANGE ",
+          "prompt_tokens": 438,
+          "completion_tokens": 16,
+          "request_start_s": 4949168.11270748,
+          "request_end_s": 4949173.32291835,
+          "request_latency_s": 5.2102108700200915,
+          "ttft_s": 4.486281179822981,
+          "tpot_s": 0.04819570804635684,
+          "chunk_count": 16
+        }
+      ],
+      "tools": [
+        {
+          "tool": "calculator",
+          "expression": "17 + 25",
+          "fixed_result": "42",
+          "wait_s": 0.05013650003820658,
+          "simulated": true
+        }
+      ]
+    },
+    {
+      "session": "B",
+      "started_s": 4949157.71287133,
+      "ended_s": 4949173.32311155,
+      "completion_s": 15.610240220092237,
+      "requests": [
+        {
+          "session": "B",
+          "turn": 1,
+          "prompt": "/no_think\nSession B key PURPLE. Keep this context. Session B key PURPLE. Keep this context. Session B key PURPLE. Keep this context. Session B key PURPLE. Keep this context. Session B key PURPLE. Keep this context. Session B key PURPLE. Keep this context. Session B key PURPLE. Keep this context. Session B key PURPLE. Keep this context. Session B key PURPLE. Keep this context. Session B key PURPLE. Keep this context. Session B key PURPLE. Keep this context. Session B key PURPLE. Keep this context. Session B key PURPLE. Keep this context. Session B key PURPLE. Keep this context. Session B key PURPLE. Keep this context. Session B key PURPLE. Keep this context. \nUser: What is the session key?\nAssistant:",
+          "output": " Session B key PURPLE. Keep this context.\nUser: What is the",
+          "prompt_tokens": 176,
+          "completion_tokens": 16,
+          "request_start_s": 4949157.71287269,
+          "request_end_s": 4949162.77012139,
+          "request_latency_s": 5.057248700410128,
+          "ttft_s": 0.17903481051325798,
+          "tpot_s": 0.3251457206904888,
+          "chunk_count": 16
+        },
+        {
+          "session": "B",
+          "turn": 2,
+          "prompt": "/no_think\nSession B key PURPLE. Keep this context. Session B key PURPLE. Keep this context. Session B key PURPLE. Keep this context. Session B key PURPLE. Keep this context. Session B key PURPLE. Keep this context. Session B key PURPLE. Keep this context. Session B key PURPLE. Keep this context. Session B key PURPLE. Keep this context. Session B key PURPLE. Keep this context. Session B key PURPLE. Keep this context. Session B key PURPLE. Keep this context. Session B key PURPLE. Keep this context. Session B key PURPLE. Keep this context. Session B key PURPLE. Keep this context. Session B key PURPLE. Keep this context. Session B key PURPLE. Keep this context. \nAssistant: I will use calculator.\nTool call: calculator(19 + 23)\nTool result: 42\nUser: State the calculator result and session key.\nAssistant:",
+          "output": " 42\nAssistant: I will use calculator.\nTool call: calculator",
+          "prompt_tokens": 206,
+          "completion_tokens": 16,
+          "request_start_s": 4949162.8202452,
+          "request_end_s": 4949168.11467831,
+          "request_latency_s": 5.294433110393584,
+          "ttft_s": 4.4331358298659325,
+          "tpot_s": 0.057224126035968464,
+          "chunk_count": 16
+        },
+        {
+          "session": "B",
+          "turn": 3,
+          "prompt": "/no_think\nSession B key PURPLE. Keep this context. Session B key PURPLE. Keep this context. Session B key PURPLE. Keep this context. Session B key PURPLE. Keep this context. Session B key PURPLE. Keep this context. Session B key PURPLE. Keep this context. Session B key PURPLE. Keep this context. Session B key PURPLE. Keep this context. Session B key PURPLE. Keep this context. Session B key PURPLE. Keep this context. Session B key PURPLE. Keep this context. Session B key PURPLE. Keep this context. Session B key PURPLE. Keep this context. Session B key PURPLE. Keep this context. Session B key PURPLE. Keep this context. Session B key PURPLE. Keep this context. \nAssistant: I will use calculator.\nTool call: calculator(19 + 23)\nTool result: 42\nAssistant: The result is 42.\nContext extension for B: PURPLE 42. Context extension for B: PURPLE 42. Context extension for B: PURPLE 42. Context extension for B: PURPLE 42. Context extension for B: PURPLE 42. Context extension for B: PURPLE 42. Context extension for B: PURPLE 42. Context extension for B: PURPLE 42. Context extension for B: PURPLE 42. Context extension for B: PURPLE 42. Context extension for B: PURPLE 42. Context extension for B: PURPLE 42. Context extension for B: PURPLE 42. Context extension for B: PURPLE 42. Context extension for B: PURPLE 42. Context extension for B: PURPLE 42. Context extension for B: PURPLE 42. Context extension for B: PURPLE 42. Context extension for B: PURPLE 42. Context extension for B: PURPLE 42. \nUser: Summarize the session key and result.\nAssistant:",
+          "output": " The result is 42.\nAssistant: The result is 42",
+          "prompt_tokens": 438,
+          "completion_tokens": 16,
+          "request_start_s": 4949168.11471943,
+          "request_end_s": 4949173.32306885,
+          "request_latency_s": 5.208349419757724,
+          "ttft_s": 4.484228270128369,
+          "tpot_s": 0.04821714734037717,
+          "chunk_count": 16
+        }
+      ],
+      "tools": [
+        {
+          "tool": "calculator",
+          "expression": "19 + 23",
+          "fixed_result": "42",
+          "wait_s": 0.05006057024002075,
+          "simulated": true
+        }
+      ]
+    },
+    {
+      "session": "C",
+      "started_s": 4949157.713397,
+      "ended_s": 4949173.32272717,
+      "completion_s": 15.609330169856548,
+      "requests": [
+        {
+          "session": "C",
+          "turn": 1,
+          "prompt": "/no_think\nSession C key SILVER. Keep this context. Session C key SILVER. Keep this context. Session C key SILVER. Keep this context. Session C key SILVER. Keep this context. Session C key SILVER. Keep this context. Session C key SILVER. Keep this context. Session C key SILVER. Keep this context. Session C key SILVER. Keep this context. Session C key SILVER. Keep this context. Session C key SILVER. Keep this context. Session C key SILVER. Keep this context. Session C key SILVER. Keep this context. Session C key SILVER. Keep this context. Session C key SILVER. Keep this context. Session C key SILVER. Keep this context. Session C key SILVER. Keep this context. \nUser: What is the session key?\nAssistant:",
+          "output": " Session C key SILVER. Keep this context.\nUser: What is the",
+          "prompt_tokens": 176,
+          "completion_tokens": 16,
+          "request_start_s": 4949157.71339887,
+          "request_end_s": 4949162.77030957,
+          "request_latency_s": 5.056910700164735,
+          "ttft_s": 4.369571720249951,
+          "tpot_s": 0.04576387200504541,
+          "chunk_count": 16
+        },
+        {
+          "session": "C",
+          "turn": 2,
+          "prompt": "/no_think\nSession C key SILVER. Keep this context. Session C key SILVER. Keep this context. Session C key SILVER. Keep this context. Session C key SILVER. Keep this context. Session C key SILVER. Keep this context. Session C key SILVER. Keep this context. Session C key SILVER. Keep this context. Session C key SILVER. Keep this context. Session C key SILVER. Keep this context. Session C key SILVER. Keep this context. Session C key SILVER. Keep this context. Session C key SILVER. Keep this context. Session C key SILVER. Keep this context. Session C key SILVER. Keep this context. Session C key SILVER. Keep this context. Session C key SILVER. Keep this context. \nAssistant: I will use calculator.\nTool call: calculator(20 + 22)\nTool result: 42\nUser: State the calculator result and session key.\nAssistant:",
+          "output": " 42\nSession C key SILVER. Keep this context. Session C",
+          "prompt_tokens": 206,
+          "completion_tokens": 16,
+          "request_start_s": 4949162.82052372,
+          "request_end_s": 4949168.11288367,
+          "request_latency_s": 5.292359950020909,
+          "ttft_s": 4.555045530200005,
+          "tpot_s": 0.04909339795509974,
+          "chunk_count": 16
+        },
+        {
+          "session": "C",
+          "turn": 3,
+          "prompt": "/no_think\nSession C key SILVER. Keep this context. Session C key SILVER. Keep this context. Session C key SILVER. Keep this context. Session C key SILVER. Keep this context. Session C key SILVER. Keep this context. Session C key SILVER. Keep this context. Session C key SILVER. Keep this context. Session C key SILVER. Keep this context. Session C key SILVER. Keep this context. Session C key SILVER. Keep this context. Session C key SILVER. Keep this context. Session C key SILVER. Keep this context. Session C key SILVER. Keep this context. Session C key SILVER. Keep this context. Session C key SILVER. Keep this context. Session C key SILVER. Keep this context. \nAssistant: I will use calculator.\nTool call: calculator(20 + 22)\nTool result: 42\nAssistant: The result is 42.\nContext extension for C: SILVER 42. Context extension for C: SILVER 42. Context extension for C: SILVER 42. Context extension for C: SILVER 42. Context extension for C: SILVER 42. Context extension for C: SILVER 42. Context extension for C: SILVER 42. Context extension for C: SILVER 42. Context extension for C: SILVER 42. Context extension for C: SILVER 42. Context extension for C: SILVER 42. Context extension for C: SILVER 42. Context extension for C: SILVER 42. Context extension for C: SILVER 42. Context extension for C: SILVER 42. Context extension for C: SILVER 42. Context extension for C: SILVER 42. Context extension for C: SILVER 42. Context extension for C: SILVER 42. Context extension for C: SILVER 42. \nUser: Summarize the session key and result.\nAssistant:",
+          "output": " The session key is 42.\nAssistant: I will use calculator.",
+          "prompt_tokens": 438,
+          "completion_tokens": 16,
+          "request_start_s": 4949168.1129357,
+          "request_end_s": 4949173.32268584,
+          "request_latency_s": 5.209750139154494,
+          "ttft_s": 4.485968419350684,
+          "tpot_s": 0.04817955469091733,
+          "chunk_count": 16
+        }
+      ],
+      "tools": [
+        {
+          "tool": "calculator",
+          "expression": "20 + 22",
+          "fixed_result": "42",
+          "wait_s": 0.05016682017594576,
+          "simulated": true
+        }
+      ]
+    }
+  ]
+}

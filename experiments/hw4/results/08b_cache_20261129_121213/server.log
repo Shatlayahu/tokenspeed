@@ -1,0 +1,619 @@
+/usr/local/Ascend/cann-9.0.0/set_env.sh: line 48: PYTHONPATH: unbound variable
+/usr/local/Ascend/cann-9.0.0/set_env.sh: line 31: CMAKE_PREFIX_PATH: unbound variable
+<frozen runpy>:128: RuntimeWarning: 'tokenspeed.cli.__main__' found in sys.modules after import of package 'tokenspeed.cli', but prior to execution of 'tokenspeed.cli.__main__'; this may result in unpredictable behaviour
+/home/u2601112087/venvs/tokenspeed/lib64/python3.11/site-packages/torch_npu/utils/collect_env.py:58: UserWarning: Warning: The /usr/local/Ascend/cann-9.0.0 owner does not match the current owner.
+  warnings.warn(f"Warning: The {path} owner does not match the current owner.")
+/home/u2601112087/venvs/tokenspeed/lib64/python3.11/site-packages/torch_npu/utils/collect_env.py:58: UserWarning: Warning: The /usr/local/Ascend/cann-9.0.0/aarch64-linux/ascend_toolkit_install.info owner does not match the current owner.
+  warnings.warn(f"Warning: The {path} owner does not match the current owner.")
+/home/u2601112087/venvs/tokenspeed/lib64/python3.11/site-packages/torch_npu/utils/collect_env.py:58: UserWarning: Warning: The /usr/local/Ascend/cann-9.0.0 owner does not match the current owner.
+  warnings.warn(f"Warning: The {path} owner does not match the current owner.")
+/home/u2601112087/venvs/tokenspeed/lib64/python3.11/site-packages/torch_npu/utils/collect_env.py:58: UserWarning: Warning: The /usr/local/Ascend/cann-9.0.0/aarch64-linux/ascend_toolkit_install.info owner does not match the current owner.
+  warnings.warn(f"Warning: The {path} owner does not match the current owner.")
+████████  ██████  ██   ██ ███████ ███    ██  ███████ ██████  ███████ ███████ ██████  
+   ██    ██    ██ ██  ██  ██      ████   ██  ██      ██   ██ ██      ██      ██   ██ 
+   ██    ██    ██ █████   █████   ██ ██  ██  ███████ ██████  █████   █████   ██   ██ 
+   ██    ██    ██ ██  ██  ██      ██  ██ ██       ██ ██      ██      ██      ██   ██ 
+   ██     ██████  ██   ██ ███████ ██   ████  ███████ ██      ███████ ███████ ██████  
+                        Tokens at the speed of light · v0.1.1
+[ts] /home/u2601112087/venvs/tokenspeed/lib64/python3.11/site-packages/torch_npu/utils/collect_env.py:58: UserWarning: Warning: The /usr/local/Ascend/cann-9.0.0 owner does not match the current owner.
+[ts]   warnings.warn(f"Warning: The {path} owner does not match the current owner.")
+[ts] /home/u2601112087/venvs/tokenspeed/lib64/python3.11/site-packages/torch_npu/utils/collect_env.py:58: UserWarning: Warning: The /usr/local/Ascend/cann-9.0.0/aarch64-linux/ascend_toolkit_install.info owner does not match the current owner.
+[ts]   warnings.warn(f"Warning: The {path} owner does not match the current owner.")
+[ts] /home/u2601112087/venvs/tokenspeed/lib64/python3.11/site-packages/torch_npu/utils/collect_env.py:58: UserWarning: Warning: The /usr/local/Ascend/cann-9.0.0 owner does not match the current owner.
+[ts]   warnings.warn(f"Warning: The {path} owner does not match the current owner.")
+[ts] /home/u2601112087/venvs/tokenspeed/lib64/python3.11/site-packages/torch_npu/utils/collect_env.py:58: UserWarning: Warning: The /usr/local/Ascend/cann-9.0.0/aarch64-linux/ascend_toolkit_install.info owner does not match the current owner.
+[ts]   warnings.warn(f"Warning: The {path} owner does not match the current owner.")
+[ts] [38;20m[2026-11-29 12:12:30,286 None] - INFO - Specified world_size (2) (server_args.py:922)[0m
+[ts] [38;20m[2026-11-29 12:12:30,286 None] - INFO - Parallelism configuration:
+[ts] Mapping(rank=?, world_size=2)
+[ts]   Cluster : 1 node(s) x 2 proc(s)
+[ts]   Pipeline: pp=1
+[ts]   Attention: tp=2  kvp=1  qcp=1  dp=1  head_tp=2
+[ts]     Vision: tp=2  item_dp=1
+[ts]   LM head : tp=2
+[ts]   Dense   : tp=2  dp=1
+[ts]   MoE     : tp=2  ep=1  dp=1 (server_args.py:1033)[0m
+[ts] 2026-11-29 12:12:30,287 [smg_grpc_servicer.tokenspeed.server] INFO Launching TokenSpeed scheduler + AsyncLLM...
+[ts] [38;20m[2026-11-29 12:12:30,293 ] - INFO - server_args=ServerArgs(model='/home/u2601112087/models/Qwen3.5-0.8B', tokenizer='/home/u2601112087/models/Qwen3.5-0.8B', tokenizer_mode='auto', skip_tokenizer_init=False, load_format='auto', trust_remote_code=False, dtype='bfloat16', kv_cache_dtype='auto', kv_cache_quant_method='none', quantization=None, quantization_param_path=None, max_model_len=1024, device='npu', served_model_name='qwen3.5-0.8b', revision=None, language_model_only=True, zmq_msgpack=False, data_parallel_address='127.0.0.1', data_parallel_rpc_port=30500, zmq_engine_index=0, host='127.0.0.1', port=43449, gpu_memory_utilization=0.18, max_num_seqs=1, max_total_tokens=None, chunked_prefill_size=8192, max_prefill_tokens=8192, enable_mixed_batch=False, prefix_granularity=64, kv_offload_config=None, mamba_ssm_dtype='float32', stream_interval=1, stream_output=False, enable_inline_detokenizer=True, seed=1736067, distributed_timeout_seconds=None, download_dir=None, ext_yaml=None, base_gpu_id=0, gpu_id_step=1, log_level='info', enable_log_requests=True, log_requests_level=0, enable_log_request_stats=False, enable_metrics=False, decode_log_interval=40, metrics_reporters=['prometheus'], metrics_port=None, metrics_host=None, app_key=None, kv_events_config=None, rl_control_port=56015, rl_control_host=None, weight_version='default', model_update_config=None, model_update_sdk_module=None, model_update_engine_type=None, model_update_draft_weights=None, data_parallel_size=None, pipeline_parallel_size=1, pp_layer_partition=None, load_balance_method='shortest_queue', load_watch_interval=0.02, ep_size=1, init_expert_location='trivial', ep_num_redundant_experts=0, ep_dispatch_algorithm=None, eplb_algorithm='auto', expert_distribution_recorder_mode=None, enable_eplb=False, eplb_rebalance_num_iterations=None, eplb_rebalance_layers_per_chunk=None, dense_gemm_backend='auto', moe_backend='auto', draft_moe_backend=None, moe_mxfp4_fp8_activation=False, all2all_backend='none', deepep_mode='auto', disable_flashinfer_cutlass_moe_fp4_allgather=False, enable_kvstore=True, kvstore_ratio=0.25, kvstore_size=0, kvstore_io_backend='kernel', kvstore_storage_backend=None, kvstore_storage_backend_extra_config=None, kvstore_prefetch_min_pages=None, kvstore_prefetch_timeout_base_s=None, kvstore_prefetch_timeout_per_page_s=None, kvstore_prefetch_batch_pages=None, retraction_snapshot_host_gb=0.0, retraction_snapshot_ratio=None, retraction_snapshot_max_requests=1, debug_force_retraction_interval=0, dist_init_addr=None, nnodes=1, node_rank=0, hf_overrides='{}', preferred_sampling_params=None, attention_backend='mha', kda_backend='auto', drafter_attention_backend=None, skip_softmax_threshold=0.0, sampling_backend='greedy', sampling_stream='batch', dp_sampling=False, dp_sampling_min_bs=None, attention_use_fp4_indexer_cache=None, use_trtllm_ragged_deepseek_prefill=None, kv_parallel_size=1, decode_context_parallel_size=1, query_context_parallel_size=1, deepseek_v4_mega_moe_max_num_tokens=0, deepseek_v4_indexer_prefill_max_logits_mb=512, deepseek_v4_prefill_chunk_size=4, engram_host_table=False, engram_host_table_dir=None, engram_host_table_layout='auto', grammar_backend='none', reasoning_parser=None, grammar_compile_timeout_secs=30.0, grammar_compile_max_retries=2, disable_any_whitespace=False, disable_capturable_grammar=False, draft_model_path_use_base=False, speculative_config=None, speculative_algorithm=None, speculative_draft_model_path=None, speculative_draft_model_quantization=None, speculative_num_steps=3, speculative_eagle_topk=1, speculative_num_draft_tokens=4, enable_speculative_sampling=False, spec_reject_draft_prob_threshold=2.0, enable_replay_ssm=True, eagle3_layers_to_capture=None, enable_output_logprobs=False, input_logprob_chunk_tokens=256, disable_pdl=True, enable_prefix_caching=True, disable_kvstore=False, enforce_eager=True, disable_cuda_graph_padding=False, disable_autotune=False, enable_cudagraph_gc=False, disable_nccl_nvls=False, disable_symm_mem=False, disable_overlap_schedule=False, disable_tf32=False, force_deterministic_rsag=False, batch_invariant_collectives=False, disable_sampling_tp_sync=False, numerics='auto', yarn_ramp_mask_device='cuda', mla_lora_scale='folded', layer_boundary_norm='fused', router_topk='fused', logprob_order='torch', moe_combine_order='rank', dsa_slot_order='selection', low_latency_max_num_tokens_per_gpu=256, max_cudagraph_capture_size=160, disable_prefill_graph=True, disable_kda_prefill_graph=False, prefill_graph_max_tokens=None, prefill_graph_capture_sizes=None, prefill_graph_capture_batch_sizes=None, cudagraph_capture_sizes=None, enable_nan_detection=False, enable_nvtx=False, weight_loader_prefetch_checkpoints=True, weight_loader_prefetch_num_threads=8, enable_memory_saver=False, disable_cudagraph_memory_reserve=False, mla_disable_ragged=False, nprocs_per_node=2, world_size=2, attn_tp_size=2, attn_head_tp_size=None, lm_head_tp_size=None, tp_batch_invariant='none', dense_tp_size=None, moe_tp_size=None, mapping=Mapping(rank=?, world_size=2)
+[ts]   Cluster : 1 node(s) x 2 proc(s)
+[ts]   Pipeline: pp=1
+[ts]   Attention: tp=2  kvp=1  qcp=1  dp=1  head_tp=2
+[ts]     Vision: tp=2  item_dp=1
+[ts]   LM head : tp=2
+[ts]   Dense   : tp=2  dp=1
+[ts]   MoE     : tp=2  ep=1  dp=1, emulate_rank_zero=False, mla_chunk_multiplier=4, mm_attention_backend=None, mm_encoder_tp_mode='weights', disaggregation_mode='null', disaggregation_bootstrap_port=8998, disaggregation_transfer_backend='mooncake', disaggregation_ib_device=None, disaggregation_layerwise_interval=1, pdlb_url=None, comm_fusion_max_num_tokens=2048, enable_allreduce_fusion=False, enable_expert_parallel=False) (engine.py:603)[0m
+[ts] /home/u2601112087/venvs/tokenspeed/lib64/python3.11/site-packages/transformers/modeling_rope_utils.py:1036: FutureWarning: `rope_config_validation` is deprecated and has been removed. Its functionality has been moved to RotaryEmbeddingConfigMixin.validate_rope method. PreTrainedConfig inherits this class, so please call self.validate_rope() instead. Also, make sure to use the new rope_parameters syntax. You can call self.standardize_rope_params() in the meantime.
+[ts]   warnings.warn(
+[ts] [38;20m[2026-11-29 12:12:30,320 ] - INFO - Running in language-model-only mode: vision/audio encoders will be skipped; requests with multimodal inputs will be rejected. (model_config.py:629)[0m
+[ts] /home/u2601112087/venvs/tokenspeed/lib64/python3.11/site-packages/torch_npu/utils/collect_env.py:58: UserWarning: Warning: The /usr/local/Ascend/cann-9.0.0 owner does not match the current owner.
+[ts]   warnings.warn(f"Warning: The {path} owner does not match the current owner.")
+[ts] /home/u2601112087/venvs/tokenspeed/lib64/python3.11/site-packages/torch_npu/utils/collect_env.py:58: UserWarning: Warning: The /usr/local/Ascend/cann-9.0.0/aarch64-linux/ascend_toolkit_install.info owner does not match the current owner.
+[ts]   warnings.warn(f"Warning: The {path} owner does not match the current owner.")
+[ts] /home/u2601112087/venvs/tokenspeed/lib64/python3.11/site-packages/torch_npu/utils/collect_env.py:58: UserWarning: Warning: The /usr/local/Ascend/cann-9.0.0 owner does not match the current owner.
+[ts]   warnings.warn(f"Warning: The {path} owner does not match the current owner.")
+[ts] /home/u2601112087/venvs/tokenspeed/lib64/python3.11/site-packages/torch_npu/utils/collect_env.py:58: UserWarning: Warning: The /usr/local/Ascend/cann-9.0.0/aarch64-linux/ascend_toolkit_install.info owner does not match the current owner.
+[ts]   warnings.warn(f"Warning: The {path} owner does not match the current owner.")
+[ts] /home/u2601112087/venvs/tokenspeed/lib64/python3.11/site-packages/torch_npu/utils/collect_env.py:58: UserWarning: Warning: The /usr/local/Ascend/cann-9.0.0 owner does not match the current owner.
+[ts]   warnings.warn(f"Warning: The {path} owner does not match the current owner.")
+[ts] /home/u2601112087/venvs/tokenspeed/lib64/python3.11/site-packages/torch_npu/utils/collect_env.py:58: UserWarning: Warning: The /usr/local/Ascend/cann-9.0.0/aarch64-linux/ascend_toolkit_install.info owner does not match the current owner.
+[ts]   warnings.warn(f"Warning: The {path} owner does not match the current owner.")
+[ts] /home/u2601112087/venvs/tokenspeed/lib64/python3.11/site-packages/torch_npu/utils/collect_env.py:58: UserWarning: Warning: The /usr/local/Ascend/cann-9.0.0 owner does not match the current owner.
+[ts]   warnings.warn(f"Warning: The {path} owner does not match the current owner.")
+[ts] /home/u2601112087/venvs/tokenspeed/lib64/python3.11/site-packages/torch_npu/utils/collect_env.py:58: UserWarning: Warning: The /usr/local/Ascend/cann-9.0.0/aarch64-linux/ascend_toolkit_install.info owner does not match the current owner.
+[ts]   warnings.warn(f"Warning: The {path} owner does not match the current owner.")
+[ts] [2026-11-29 12:12:38 ATTN TP RANK 1] Triton compile monitor is not available on NPU
+[ts] /home/u2601112087/venvs/tokenspeed/lib64/python3.11/site-packages/transformers/modeling_rope_utils.py:1036: FutureWarning: `rope_config_validation` is deprecated and has been removed. Its functionality has been moved to RotaryEmbeddingConfigMixin.validate_rope method. PreTrainedConfig inherits this class, so please call self.validate_rope() instead. Also, make sure to use the new rope_parameters syntax. You can call self.standardize_rope_params() in the meantime.
+[ts]   warnings.warn(
+[ts] [38;20m[2026-11-29 12:12:38,646  ATTN TP RANK 1] - INFO - Running in language-model-only mode: vision/audio encoders will be skipped; requests with multimodal inputs will be rejected. (model_config.py:629)[0m
+[ts] [2026-11-29 12:12:38 ATTN TP RANK 0] Triton compile monitor is not available on NPU
+[ts] /home/u2601112087/venvs/tokenspeed/lib64/python3.11/site-packages/transformers/modeling_rope_utils.py:1036: FutureWarning: `rope_config_validation` is deprecated and has been removed. Its functionality has been moved to RotaryEmbeddingConfigMixin.validate_rope method. PreTrainedConfig inherits this class, so please call self.validate_rope() instead. Also, make sure to use the new rope_parameters syntax. You can call self.standardize_rope_params() in the meantime.
+[ts]   warnings.warn(
+[ts] [38;20m[2026-11-29 12:12:38,881  ATTN TP RANK 0] - INFO - Running in language-model-only mode: vision/audio encoders will be skipped; requests with multimodal inputs will be rejected. (model_config.py:629)[0m
+[ts] [38;20m[2026-11-29 12:12:38,885  ATTN TP RANK 0] - INFO - Init torch distributed begin. Avail mem=58.0538 GB (distributed_initializer.py:148)[0m
+[ts] [38;20m[2026-11-29 12:12:39,169  ATTN TP RANK 1] - INFO - Init torch distributed begin. Avail mem=58.6352 GB (distributed_initializer.py:148)[0m
+[ts] [38;20m[2026-11-29 12:12:39,189  ATTN TP RANK 1] - INFO - Init comm buff end. Avail mem=58.6352 GB (distributed_initializer.py:285)[0m
+[ts] [38;20m[2026-11-29 12:12:39,190  ATTN TP RANK 1] - INFO - Current Process distributed state:  global rank: 1  attn_tp_rank: 1  attn_dp_rank: 0 (distributed_initializer.py:290)[0m
+[ts] [38;20m[2026-11-29 12:12:39,190  ATTN TP RANK 0] - INFO - Init comm buff end. Avail mem=58.0523 GB (distributed_initializer.py:285)[0m
+[ts] [38;20m[2026-11-29 12:12:39,190  ATTN TP RANK 0] - INFO - Current Process distributed state:  global rank: 0  attn_tp_rank: 0  attn_dp_rank: 0 (distributed_initializer.py:290)[0m
+[ts] [38;20m[2026-11-29 12:12:39,952  ATTN TP RANK 1] - INFO - Load weight begin. avail mem=58.64 GB (weight_loader.py:77)[0m
+[ts] [38;20m[2026-11-29 12:12:39,952  ATTN TP RANK 0] - INFO - Load weight begin. avail mem=58.05 GB (weight_loader.py:77)[0m
+[ts] [2026-11-29 12:12:40 ATTN TP RANK 0] using attn output gate!
+[ts] [2026-11-29 12:12:40 ATTN TP RANK 1] using attn output gate!
+[ts] [38;20m[2026-11-29 12:12:40,708  ATTN TP RANK 0] - INFO - Prefetching 1/1 checkpoint shards as local reader 0/2 into the OS page cache (window 40.0 GiB, up to 8 range-reader threads). (weight_utils.py:527)[0m
+[ts] [38;20m[2026-11-29 12:12:40,723  ATTN TP RANK 1] - INFO - Prefetching 0/1 checkpoint shards as local reader 1/2 into the OS page cache (window 40.0 GiB, up to 8 range-reader threads). (weight_utils.py:527)[0m
+[ts] [TP_SHARD_CHECK] rank=1/2 name=model.layers.0.linear_attn.out_proj.weight checkpoint_shape=(1024, 2048) local_shape=(1024, 1024) input_dim=1
+[ts] Loading safetensors checkpoint shards:   0% Completed | 0/1 [00:00<?, ?it/s]
+[ts] [TP_SHARD_CHECK] rank=1/2 name=model.layers.1.linear_attn.out_proj.weight checkpoint_shape=(1024, 2048) local_shape=(1024, 1024) input_dim=1
+[ts] [TP_SHARD_CHECK] rank=1/2 name=model.layers.10.linear_attn.out_proj.weight checkpoint_shape=(1024, 2048) local_shape=(1024, 1024) input_dim=1
+[ts] [TP_SHARD_CHECK] rank=1/2 name=model.layers.12.linear_attn.out_proj.weight checkpoint_shape=(1024, 2048) local_shape=(1024, 1024) input_dim=1
+[ts] [TP_SHARD_CHECK] rank=1/2 name=model.layers.13.linear_attn.out_proj.weight checkpoint_shape=(1024, 2048) local_shape=(1024, 1024) input_dim=1
+[ts] [TP_SHARD_CHECK] rank=1/2 name=model.layers.14.linear_attn.out_proj.weight checkpoint_shape=(1024, 2048) local_shape=(1024, 1024) input_dim=1
+[ts] [38;20m[2026-11-29 12:12:40,831  ATTN TP RANK 0] - INFO - Checkpoint prefetch finished after 0.12s. (weight_utils.py:586)[0m
+[ts] [TP_SHARD_CHECK] rank=1/2 name=model.layers.16.linear_attn.out_proj.weight checkpoint_shape=(1024, 2048) local_shape=(1024, 1024) input_dim=1
+[ts] [TP_SHARD_CHECK] rank=1/2 name=model.layers.17.linear_attn.out_proj.weight checkpoint_shape=(1024, 2048) local_shape=(1024, 1024) input_dim=1
+[ts] [TP_SHARD_CHECK] rank=1/2 name=model.layers.18.linear_attn.out_proj.weight checkpoint_shape=(1024, 2048) local_shape=(1024, 1024) input_dim=1
+[ts] [TP_SHARD_CHECK] rank=1/2 name=model.layers.2.linear_attn.out_proj.weight checkpoint_shape=(1024, 2048) local_shape=(1024, 1024) input_dim=1
+[ts] [TP_SHARD_CHECK] rank=1/2 name=model.layers.20.linear_attn.out_proj.weight checkpoint_shape=(1024, 2048) local_shape=(1024, 1024) input_dim=1
+[ts] [TP_SHARD_CHECK] rank=1/2 name=model.layers.21.linear_attn.out_proj.weight checkpoint_shape=(1024, 2048) local_shape=(1024, 1024) input_dim=1
+[ts] [TP_SHARD_CHECK] rank=1/2 name=model.layers.22.linear_attn.out_proj.weight checkpoint_shape=(1024, 2048) local_shape=(1024, 1024) input_dim=1
+[ts] [TP_SHARD_CHECK] rank=0/2 name=model.layers.0.linear_attn.out_proj.weight checkpoint_shape=(1024, 2048) local_shape=(1024, 1024) input_dim=1
+[ts] [TP_SHARD_CHECK] rank=0/2 name=model.layers.1.linear_attn.out_proj.weight checkpoint_shape=(1024, 2048) local_shape=(1024, 1024) input_dim=1
+[ts] [TP_SHARD_CHECK] rank=0/2 name=model.layers.10.linear_attn.out_proj.weight checkpoint_shape=(1024, 2048) local_shape=(1024, 1024) input_dim=1
+[ts] [TP_SHARD_CHECK] rank=1/2 name=model.layers.4.linear_attn.out_proj.weight checkpoint_shape=(1024, 2048) local_shape=(1024, 1024) input_dim=1
+[ts] [TP_SHARD_CHECK] rank=1/2 name=model.layers.5.linear_attn.out_proj.weight checkpoint_shape=(1024, 2048) local_shape=(1024, 1024) input_dim=1
+[ts] [TP_SHARD_CHECK] rank=0/2 name=model.layers.12.linear_attn.out_proj.weight checkpoint_shape=(1024, 2048) local_shape=(1024, 1024) input_dim=1
+[ts] [TP_SHARD_CHECK] rank=1/2 name=model.layers.6.linear_attn.out_proj.weight checkpoint_shape=(1024, 2048) local_shape=(1024, 1024) input_dim=1
+[ts] [TP_SHARD_CHECK] rank=0/2 name=model.layers.13.linear_attn.out_proj.weight checkpoint_shape=(1024, 2048) local_shape=(1024, 1024) input_dim=1
+[ts] [TP_SHARD_CHECK] rank=0/2 name=model.layers.14.linear_attn.out_proj.weight checkpoint_shape=(1024, 2048) local_shape=(1024, 1024) input_dim=1
+[ts] [TP_SHARD_CHECK] rank=1/2 name=model.layers.8.linear_attn.out_proj.weight checkpoint_shape=(1024, 2048) local_shape=(1024, 1024) input_dim=1
+[ts] [TP_SHARD_CHECK] rank=1/2 name=model.layers.9.linear_attn.out_proj.weight checkpoint_shape=(1024, 2048) local_shape=(1024, 1024) input_dim=1
+[ts] [TP_SHARD_CHECK] rank=0/2 name=model.layers.16.linear_attn.out_proj.weight checkpoint_shape=(1024, 2048) local_shape=(1024, 1024) input_dim=1
+[ts] [TP_SHARD_CHECK] rank=0/2 name=model.layers.17.linear_attn.out_proj.weight checkpoint_shape=(1024, 2048) local_shape=(1024, 1024) input_dim=1
+[ts] [TP_SHARD_CHECK] rank=0/2 name=model.layers.18.linear_attn.out_proj.weight checkpoint_shape=(1024, 2048) local_shape=(1024, 1024) input_dim=1
+[ts] [TP_SHARD_CHECK] rank=0/2 name=model.layers.2.linear_attn.out_proj.weight checkpoint_shape=(1024, 2048) local_shape=(1024, 1024) input_dim=1
+[ts] [TP_SHARD_CHECK] rank=0/2 name=model.layers.20.linear_attn.out_proj.weight checkpoint_shape=(1024, 2048) local_shape=(1024, 1024) input_dim=1
+[ts] [TP_SHARD_CHECK] rank=0/2 name=model.layers.21.linear_attn.out_proj.weight checkpoint_shape=(1024, 2048) local_shape=(1024, 1024) input_dim=1
+[ts] [TP_SHARD_CHECK] rank=0/2 name=model.layers.22.linear_attn.out_proj.weight checkpoint_shape=(1024, 2048) local_shape=(1024, 1024) input_dim=1
+[ts] [38;20m[2026-11-29 12:12:40,996  ATTN TP RANK 1] - INFO - Load weight end. type=Qwen3_5ForConditionalGeneration, dtype=torch.bfloat16, avail mem=57.83 GB (weight_loader.py:122)[0m
+[ts] [38;20m[2026-11-29 12:12:40,997  ATTN TP RANK 1] - INFO - CUDA-graph memory reserve off, startup residue unreserved: --enforce-eager captures no graphs (device.py:1354)[0m
+[ts] [TP_SHARD_CHECK] rank=0/2 name=model.layers.4.linear_attn.out_proj.weight checkpoint_shape=(1024, 2048) local_shape=(1024, 1024) input_dim=1
+[ts] [TP_SHARD_CHECK] rank=0/2 name=model.layers.5.linear_attn.out_proj.weight checkpoint_shape=(1024, 2048) local_shape=(1024, 1024) input_dim=1
+[ts] [TP_SHARD_CHECK] rank=0/2 name=model.layers.6.linear_attn.out_proj.weight checkpoint_shape=(1024, 2048) local_shape=(1024, 1024) input_dim=1
+[ts] [TP_SHARD_CHECK] rank=0/2 name=model.layers.8.linear_attn.out_proj.weight checkpoint_shape=(1024, 2048) local_shape=(1024, 1024) input_dim=1
+[ts] [TP_SHARD_CHECK] rank=0/2 name=model.layers.9.linear_attn.out_proj.weight checkpoint_shape=(1024, 2048) local_shape=(1024, 1024) input_dim=1
+[ts] Loading safetensors checkpoint shards: 100% Completed | 1/1 [00:00<00:00,  3.77it/s]
+[ts] Loading safetensors checkpoint shards: 100% Completed | 1/1 [00:00<00:00,  3.76it/s]
+[ts] 
+[ts] [38;20m[2026-11-29 12:12:41,101  ATTN TP RANK 0] - INFO - Load weight end. type=Qwen3_5ForConditionalGeneration, dtype=torch.bfloat16, avail mem=57.25 GB (weight_loader.py:122)[0m
+[ts] [38;20m[2026-11-29 12:12:41,102  ATTN TP RANK 0] - INFO - CUDA-graph memory reserve off, startup residue unreserved: --enforce-eager captures no graphs (device.py:1354)[0m
+[ts] [2026-11-29 12:12:41 ATTN TP RANK 1] Cache profile: parent_bytes=6291456, P=128, parents=1645, token_capacity=1684480, layers=24 (draft 0), groups={'full_attention': 8, 'linear_attention_0': 1, 'linear_attention_1': 1, 'linear_attention_2': 1}
+[ts] [2026-11-29 12:12:41 ATTN TP RANK 0] Cache profile: parent_bytes=6291456, P=128, parents=1645, token_capacity=1684480, layers=24 (draft 0), groups={'full_attention': 8, 'linear_attention_0': 1, 'linear_attention_1': 1, 'linear_attention_2': 1}
+[ts] [38;20m[2026-11-29 12:12:41,929  ATTN TP RANK 0] - INFO - Allocated cache arena: device_bytes=10355736576, host_bytes=0, logical_plan_bytes=10355736576, prefix_granularity=128, num_lcm_blocks=1645, device npu (arena.py:205)[0m
+[ts] [38;20m[2026-11-29 12:12:41,930  ATTN TP RANK 0] - INFO - Initialized cache view over 1684480 slots as torch.bfloat16, layers from 0, rank 0 (base.py:234)[0m
+[ts] [38;20m[2026-11-29 12:12:41,930  ATTN TP RANK 0] - INFO - KV Cache is allocated. K size: 4.82 GB, V size: 4.82 GB. (mha.py:98)[0m
+[ts] [2026-11-29 12:12:41 ATTN TP RANK 0] Created hybrid_linear_attn backend: 6 full attn layers, 18 linear attn layers, LCM state fields
+[ts] /home/u2601112087/venvs/tokenspeed/lib64/python3.11/site-packages/torch/utils/_device.py:104: UserWarning: Cannot create tensor with interal format while allow_internel_format=False, tensor will be created with base format. (Triggered internally at build/CMakeFiles/torch_npu.dir/compiler_depend.ts:335.)
+[ts]   return func(*args, **kwargs)
+[ts] [2026-11-29 12:12:41 ATTN TP RANK 0] Batch-DP spec-verify: requested=False, infra_supports=False, enabled=False min_bs=None (drafter=False, backend_supports_dp=False, tp_size=2, tp_group=True)
+[ts] [38;20m[2026-11-29 12:12:42,045  ATTN TP RANK 1] - INFO - Allocated cache arena: device_bytes=10355736576, host_bytes=0, logical_plan_bytes=10355736576, prefix_granularity=128, num_lcm_blocks=1645, device npu (arena.py:205)[0m
+[ts] [38;20m[2026-11-29 12:12:42,046  ATTN TP RANK 1] - INFO - Initialized cache view over 1684480 slots as torch.bfloat16, layers from 0, rank 1 (base.py:234)[0m
+[ts] [38;20m[2026-11-29 12:12:42,046  ATTN TP RANK 1] - INFO - KV Cache is allocated. K size: 4.82 GB, V size: 4.82 GB. (mha.py:98)[0m
+[ts] [38;20m[2026-11-29 12:12:42,055  ATTN TP RANK 0] - INFO - Prewarming Triton RSAG communication states (model_executor.py:883)[0m
+[ts] [2026-11-29 12:12:42 ATTN TP RANK 1] Created hybrid_linear_attn backend: 6 full attn layers, 18 linear attn layers, LCM state fields
+[ts] /home/u2601112087/venvs/tokenspeed/lib64/python3.11/site-packages/torch/utils/_device.py:104: UserWarning: Cannot create tensor with interal format while allow_internel_format=False, tensor will be created with base format. (Triggered internally at build/CMakeFiles/torch_npu.dir/compiler_depend.ts:335.)
+[ts]   return func(*args, **kwargs)
+[ts] [2026-11-29 12:12:42 ATTN TP RANK 1] Batch-DP spec-verify: requested=False, infra_supports=False, enabled=False min_bs=None (drafter=False, backend_supports_dp=False, tp_size=2, tp_group=True)
+[ts] [38;20m[2026-11-29 12:12:42,080  ATTN TP RANK 1] - INFO - Prewarming Triton RSAG communication states (model_executor.py:883)[0m
+[ts] [38;20m[2026-11-29 12:12:45,747  ATTN TP RANK 1] - INFO - Finished prewarming Triton RSAG communication states (model_executor.py:885)[0m
+[ts] [38;20m[2026-11-29 12:12:45,747  ATTN TP RANK 0] - INFO - Finished prewarming Triton RSAG communication states (model_executor.py:885)[0m
+[ts] [38;20m[2026-11-29 12:12:45,748  ATTN TP RANK 0] - INFO - ModelExecutor initialized (model_executor.py:725)[0m
+[ts] [38;20m[2026-11-29 12:12:45,748  ATTN TP RANK 1] - INFO - ModelExecutor initialized (model_executor.py:725)[0m
+[ts] [38;20m[2026-11-29 12:12:45,749  ATTN TP RANK 1] - INFO - Kernel startup tuning with 1024 prefill tokens (model_executor.py:1012)[0m
+[ts] [38;20m[2026-11-29 12:12:45,749  ATTN TP RANK 0] - INFO - Kernel startup tuning with 1024 prefill tokens (model_executor.py:1012)[0m
+[ts] [38;20m[2026-11-29 12:12:47,239  ATTN TP RANK 0] - INFO - Kernel startup tuning finished in 1.5s (model_executor.py:1074)[0m
+[ts] [38;20m[2026-11-29 12:12:47,239  ATTN TP RANK 1] - INFO - Kernel startup tuning finished in 1.5s (model_executor.py:1074)[0m
+[ts] [38;20m[2026-11-29 12:12:47,240  ATTN TP RANK 0] - INFO - workspace frozen: 256.00 MB (workspace.py:143)[0m
+[ts] [38;20m[2026-11-29 12:12:47,240  ATTN TP RANK 1] - INFO - workspace frozen: 256.00 MB (workspace.py:143)[0m
+[ts] [38;20m[2026-11-29 12:12:47,245  ATTN TP RANK 0] - INFO - Device memory summary (rank 0, npu 0, GB):
+[ts] +---------------------------------+------------+
+[ts] | Component                       |         GB |
+[ts] +---------------------------------+------------+
+[ts] | Attention weights               |       0.00 |
+[ts] | MoE weights                     |       0.16 |
+[ts] | Dense/MLP weights               |       0.08 |
+[ts] | Other weights (embed/head/norm) |       0.52 |
+[ts] | KV cache                        |       9.64 |
+[ts] | Activations + device graphs     |       0.26 |
+[ts] | Torch allocated (total)         |      10.67 |
+[ts] | Torch reserved (allocator pool) |      10.95 |
+[ts] | Non-torch (context/collectives) |       4.18 |
+[ts] | Device used (driver view)       |      15.13 |
+[ts] | Device free                     |      46.14 |
+[ts] | Device total                    |      61.27 |
+[ts] +---------------------------------+------------+ (scheduler_utils.py:1230)[0m
+[ts] [38;20m[2026-11-29 12:12:47,313  ATTN TP RANK 0] - INFO - Allocated 2.59 GB compact Host L2 (411 LCM blocks, 6291456 bytes/block) (executor.py:332)[0m
+[ts] [38;20m[2026-11-29 12:12:47,313  ATTN TP RANK 0] - INFO - Retraction snapshot pool: 0.03 GB (4 LCM blocks of 6291456 bytes; derived: 1 image tails x 4 LCM blocks beside Host L2), up to 1 retracted requests (0.00 MB slot-state arena); hash-complete pages go to Host L2, tails to the pool (executor.py:337)[0m
+[ts] [38;20m[2026-11-29 12:12:47,314  ATTN TP RANK 0] - INFO - Scheduler config: prefix_granularity=128 num_device_pages=1646 max_scheduled_tokens=8192 decode_input_tokens=1 overlap_schedule_depth=1 disable_l2_cache=False enable_l3_storage=False num_snapshot_pages=5 max_retracted_requests=1 debug_force_retraction_interval=0 max_batch_size=1 (global max_num_seqs=1, dp_size=1) disable_prefix_cache=False prefix_replay_tokens=0 cache_groups=['linear_attention_0', 'linear_attention_1', 'linear_attention_2', 'full_attention'] (event_loop.py:422)[0m
+[ts] [38;20m[2026-11-29 12:12:47,315  ATTN TP RANK 0] - INFO - Single-request token limit: cache=1678207 model=1024 effective=1024 max_input=1023 (event_loop.py:492)[0m
+[ts] [38;20m[2026-11-29 12:12:47,351  ATTN TP RANK 1] - INFO - Allocated 2.59 GB compact Host L2 (411 LCM blocks, 6291456 bytes/block) (executor.py:332)[0m
+[ts] [38;20m[2026-11-29 12:12:47,352  ATTN TP RANK 1] - INFO - Scheduler config: prefix_granularity=128 num_device_pages=1646 max_scheduled_tokens=8192 decode_input_tokens=1 overlap_schedule_depth=1 disable_l2_cache=False enable_l3_storage=False num_snapshot_pages=5 max_retracted_requests=1 debug_force_retraction_interval=0 max_batch_size=1 (global max_num_seqs=1, dp_size=1) disable_prefix_cache=False prefix_replay_tokens=0 cache_groups=['linear_attention_0', 'linear_attention_1', 'linear_attention_2', 'full_attention'] (event_loop.py:422)[0m
+[ts] [38;20m[2026-11-29 12:12:47,353  ATTN TP RANK 1] - INFO - Single-request token limit: cache=1678207 model=1024 effective=1024 max_input=1023 (event_loop.py:492)[0m
+[ts] [2026-11-29 12:12:47] TokenSpeed engine ready: max_total_num_tokens=1684480 max_req_input_len=1023
+[ts] [2026-11-29 12:12:47] TokenSpeed gRPC health service initialized
+[ts] [2026-11-29 12:12:47] TokenSpeedSchedulerServicer initialized
+[ts] [2026-11-29 12:12:48] TokenSpeed gRPC server listening on 127.0.0.1:43449
+[ts] [2026-11-29 12:12:48] Generate request WARMUP_1795954368.0882225 (stream=False)
+[ts] [38;20m[2026-11-29 12:12:48,089 ] - INFO - Receive: obj=GenerateReqInput(sampling_params={'max_new_tokens': 1, 'temperature': 0.0, 'skip_special_tokens': False, 'spaces_between_special_tokens': False, 'ignore_eos': False, 'no_stop_trim': False}, input_extra_infos=None, user_rid='WARMUP_1795954368.0882225', rid='WARMUP_1795954368.0882225', return_logprob=False, logprob_start_len=-1, top_logprobs_num=0, token_ids_logprob=None, return_text_in_logprobs=False, logprob_format=None, stream=False, log_metrics=True, session_params=None, custom_logit_processor=None, return_hidden_states=False, bootstrap_host=None, bootstrap_port=None, bootstrap_room=None, data_parallel_rank=None) (async_llm.py:280)[0m
+[ts] [2026-11-29 12:12:48 ATTN TP RANK 1] Froze 561133 startup objects out of garbage collection; full collections now run between rounds
+[ts] [2026-11-29 12:12:48 ATTN TP RANK 0] Froze 561270 startup objects out of garbage collection; full collections now run between rounds
+[ts] /home/u2601112087/hw4/tokenspeed/python/tokenspeed/runtime/utils/common.py:411: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /pytorch/torch/csrc/utils/tensor_numpy.cpp:203.)
+[ts]   tensor_data = torch.ByteTensor(
+[ts] [38;20m[2026-11-29 12:12:48,244  ATTN TP RANK 0] - INFO - [PrefillBoundary] request=WARMUP_1795954368.0882225 start=0 replay=0 replay_range=[0,0) forward_range=[0,1) (batch_log.py:205)[0m
+[ts] [38;20m[2026-11-29 12:12:48,244  ATTN TP RANK 0] - INFO - Prefill batch. #dp-rank: 0, #new-seq: 1, #new-token: 1, #cached-token: 0, #running-req: 1, #queue-req: 0 (batch_log.py:213)[0m
+[ts] [38;20m[2026-11-29 12:12:48,244  ATTN TP RANK 0] - INFO - Device Pool Stats: total_lcm=1645 used_lcm=7 empty_lcm=1638 available_lcm=1638 active_lcm=7 (batch_log.py:157)[0m
+[ts] [38;20m[2026-11-29 12:12:48,244  ATTN TP RANK 0] - INFO - Host Cache Stats: total_lcm=411 used_lcm=0 free_lcm=411 cached_entries=0 pinned_entries=0 evictions=0 (batch_log.py:166)[0m
+[ts] [38;20m[2026-11-29 12:12:48,244  ATTN TP RANK 0] - INFO - Device Cache Stats: hits=0, misses=1, evictions=0 (batch_log.py:177)[0m
+[ts] [38;20m[2026-11-29 12:12:48,368  ATTN TP RANK 0] - INFO - [L2] writeback started: operations=1 blocks=4 pinned=True (executor.py:1306)[0m
+[ts] [38;20m[2026-11-29 12:12:48,370  ATTN TP RANK 0] - INFO - Req: WARMUP_1795954368.0882225 Finish! Accept_num_tokens_avg: 0 (generation_output_processor.py:537)[0m
+[ts] [38;20m[2026-11-29 12:12:48,370 ] - INFO - Finish: obj=GenerateReqInput(sampling_params={'max_new_tokens': 1, 'temperature': 0.0, 'skip_special_tokens': False, 'spaces_between_special_tokens': False, 'ignore_eos': False, 'no_stop_trim': False}, input_extra_infos=None, user_rid='WARMUP_1795954368.0882225', rid='WARMUP_1795954368.0882225', return_logprob=False, logprob_start_len=-1, top_logprobs_num=0, token_ids_logprob=None, return_text_in_logprobs=False, logprob_format=None, stream=False, log_metrics=True, session_params=None, custom_logit_processor=None, return_hidden_states=False, bootstrap_host=None, bootstrap_port=None, bootstrap_room=None, data_parallel_rank=None), out={'meta_info': {'id': 'WARMUP_1795954368.0882225', 'finish_reason': {'type': 'length', 'length': 1}, 'prompt_tokens': 1, 'weight_version': 'default', 'completion_tokens': 1, 'cached_tokens': 0, 'e2e_latency': 0.28180670738220215}, 'output_extra_info': {'decode_prefix_len': 0}} (async_llm.py:391)[0m
+[ts] [2026-11-29 12:12:48] Warmup generation succeeded
+[ts] [2026-11-29 12:12:48] TokenSpeed gRPC health status -> SERVING
+[ts] [2026-11-29 12:12:48] TokenSpeed gRPC server is ready to serve
+[ts] [38;20m[2026-11-29 12:12:48,371  ATTN TP RANK 1] - INFO - [L2 transfer] direction=D2H attn_tp_rank=1 op_ids=[0] payload_bytes=10555392 submit_to_ready_ms=2.257 (executor.py:1528)[0m
+[ts] [38;20m[2026-11-29 12:12:48,372  ATTN TP RANK 0] - INFO - [L2 transfer] direction=D2H attn_tp_rank=0 op_ids=[0] payload_bytes=10555392 submit_to_ready_ms=3.517 (executor.py:1528)[0m
+[ts] [38;20m[2026-11-29 12:12:48,429  ATTN TP RANK 0] - INFO - [L2] writeback started: operations=1 blocks=4 pinned=True (executor.py:1306)[0m
+[ts] [38;20m[2026-11-29 12:12:48,432  ATTN TP RANK 1] - INFO - [L2 transfer] direction=D2H attn_tp_rank=1 op_ids=[1] payload_bytes=10555392 submit_to_ready_ms=3.484 (executor.py:1528)[0m
+[ts] [38;20m[2026-11-29 12:12:48,432  ATTN TP RANK 0] - INFO - [L2 transfer] direction=D2H attn_tp_rank=0 op_ids=[1] payload_bytes=10555392 submit_to_ready_ms=3.510 (executor.py:1528)[0m
+[ts] [38;20m[2026-11-29 12:12:49,455 ] - INFO - Receive: obj=GenerateReqInput(sampling_params={'max_new_tokens': 1, 'temperature': 0.0}, input_extra_infos=None, user_rid='HEALTH_CHECK_1795954369.4555495', rid='HEALTH_CHECK_1795954369.4555495', return_logprob=False, logprob_start_len=-1, top_logprobs_num=0, token_ids_logprob=None, return_text_in_logprobs=False, logprob_format=None, stream=False, log_metrics=False, session_params=None, custom_logit_processor=None, return_hidden_states=False, bootstrap_host=None, bootstrap_port=None, bootstrap_room=None, data_parallel_rank=None) (async_llm.py:280)[0m
+[ts] [38;20m[2026-11-29 12:12:49,457  ATTN TP RANK 0] - INFO - [PrefillBoundary] request=HEALTH_CHECK_1795954369.4555495 start=0 replay=0 replay_range=[0,0) forward_range=[0,1) (batch_log.py:205)[0m
+[ts] [38;20m[2026-11-29 12:12:49,457  ATTN TP RANK 0] - INFO - Prefill batch. #dp-rank: 0, #new-seq: 1, #new-token: 1, #cached-token: 0, #running-req: 1, #queue-req: 0 (batch_log.py:213)[0m
+[ts] [38;20m[2026-11-29 12:12:49,457  ATTN TP RANK 0] - INFO - Device Pool Stats: total_lcm=1645 used_lcm=13 empty_lcm=1632 available_lcm=1638 active_lcm=7 (batch_log.py:157)[0m
+[ts] [38;20m[2026-11-29 12:12:49,457  ATTN TP RANK 0] - INFO - Host Cache Stats: total_lcm=411 used_lcm=7 free_lcm=404 cached_entries=8 pinned_entries=0 evictions=0 (batch_log.py:166)[0m
+[ts] [38;20m[2026-11-29 12:12:49,457  ATTN TP RANK 0] - INFO - Device Cache Stats: hits=0, misses=2, evictions=0 (batch_log.py:177)[0m
+[smg] [2m2026-11-29 12:12:49[0m [33m WARN[0m [2msmg::routers::grpc::multimodal[0m[2m:[0m [2mmodel_gateway/src/routers/grpc/multimodal/mod.rs[0m[2m:[0m[2m220:[0m libturbojpeg not found: JPEGs decode with the pure-Rust decoder, whose pixels differ from PIL's by a few levels; install libjpeg-turbo for exact parity with an engine that decodes with PIL
+[ts] [38;20m[2026-11-29 12:12:49,551  ATTN TP RANK 0] - INFO - Req: HEALTH_CHECK_1795954369.4555495 Finish! Accept_num_tokens_avg: 0 (generation_output_processor.py:537)[0m
+[ts] [38;20m[2026-11-29 12:12:49,551 ] - INFO - Finish: obj=GenerateReqInput(sampling_params={'max_new_tokens': 1, 'temperature': 0.0}, input_extra_infos=None, user_rid='HEALTH_CHECK_1795954369.4555495', rid='HEALTH_CHECK_1795954369.4555495', return_logprob=False, logprob_start_len=-1, top_logprobs_num=0, token_ids_logprob=None, return_text_in_logprobs=False, logprob_format=None, stream=False, log_metrics=False, session_params=None, custom_logit_processor=None, return_hidden_states=False, bootstrap_host=None, bootstrap_port=None, bootstrap_room=None, data_parallel_rank=None), out={'meta_info': {'id': 'HEALTH_CHECK_1795954369.4555495', 'finish_reason': {'type': 'length', 'length': 1}, 'prompt_tokens': 1, 'weight_version': 'default', 'completion_tokens': 1, 'cached_tokens': 0, 'e2e_latency': 0.09614753723144531}, 'output_extra_info': {'decode_prefix_len': 0}} (async_llm.py:391)[0m
+[ts] [38;20m[2026-11-29 12:12:49,957 ] - INFO - Receive: obj=GenerateReqInput(sampling_params={'max_new_tokens': 1, 'temperature': 0.0}, input_extra_infos=None, user_rid='HEALTH_CHECK_1795954369.9573321', rid='HEALTH_CHECK_1795954369.9573321', return_logprob=False, logprob_start_len=-1, top_logprobs_num=0, token_ids_logprob=None, return_text_in_logprobs=False, logprob_format=None, stream=False, log_metrics=False, session_params=None, custom_logit_processor=None, return_hidden_states=False, bootstrap_host=None, bootstrap_port=None, bootstrap_room=None, data_parallel_rank=None) (async_llm.py:280)[0m
+[ts] [38;20m[2026-11-29 12:12:49,959  ATTN TP RANK 0] - INFO - [PrefillBoundary] request=HEALTH_CHECK_1795954369.9573321 start=0 replay=0 replay_range=[0,0) forward_range=[0,1) (batch_log.py:205)[0m
+[ts] [38;20m[2026-11-29 12:12:49,959  ATTN TP RANK 0] - INFO - Prefill batch. #dp-rank: 0, #new-seq: 1, #new-token: 1, #cached-token: 0, #running-req: 1, #queue-req: 0 (batch_log.py:213)[0m
+[ts] [38;20m[2026-11-29 12:12:49,959  ATTN TP RANK 0] - INFO - Device Pool Stats: total_lcm=1645 used_lcm=13 empty_lcm=1632 available_lcm=1638 active_lcm=7 (batch_log.py:157)[0m
+[ts] [38;20m[2026-11-29 12:12:49,959  ATTN TP RANK 0] - INFO - Host Cache Stats: total_lcm=411 used_lcm=7 free_lcm=404 cached_entries=8 pinned_entries=0 evictions=0 (batch_log.py:166)[0m
+[ts] [38;20m[2026-11-29 12:12:49,959  ATTN TP RANK 0] - INFO - Device Cache Stats: hits=0, misses=3, evictions=0 (batch_log.py:177)[0m
+[ts] [38;20m[2026-11-29 12:12:50,043  ATTN TP RANK 0] - INFO - Req: HEALTH_CHECK_1795954369.9573321 Finish! Accept_num_tokens_avg: 0 (generation_output_processor.py:537)[0m
+[ts] [38;20m[2026-11-29 12:12:50,043 ] - INFO - Finish: obj=GenerateReqInput(sampling_params={'max_new_tokens': 1, 'temperature': 0.0}, input_extra_infos=None, user_rid='HEALTH_CHECK_1795954369.9573321', rid='HEALTH_CHECK_1795954369.9573321', return_logprob=False, logprob_start_len=-1, top_logprobs_num=0, token_ids_logprob=None, return_text_in_logprobs=False, logprob_format=None, stream=False, log_metrics=False, session_params=None, custom_logit_processor=None, return_hidden_states=False, bootstrap_host=None, bootstrap_port=None, bootstrap_room=None, data_parallel_rank=None), out={'meta_info': {'id': 'HEALTH_CHECK_1795954369.9573321', 'finish_reason': {'type': 'length', 'length': 1}, 'prompt_tokens': 1, 'weight_version': 'default', 'completion_tokens': 1, 'cached_tokens': 0, 'e2e_latency': 0.08630824089050293}, 'output_extra_info': {'decode_prefix_len': 0}} (async_llm.py:391)[0m
+[ts] [38;20m[2026-11-29 12:12:50,459 ] - INFO - Receive: obj=GenerateReqInput(sampling_params={'max_new_tokens': 1, 'temperature': 0.0}, input_extra_infos=None, user_rid='HEALTH_CHECK_1795954370.459769', rid='HEALTH_CHECK_1795954370.459769', return_logprob=False, logprob_start_len=-1, top_logprobs_num=0, token_ids_logprob=None, return_text_in_logprobs=False, logprob_format=None, stream=False, log_metrics=False, session_params=None, custom_logit_processor=None, return_hidden_states=False, bootstrap_host=None, bootstrap_port=None, bootstrap_room=None, data_parallel_rank=None) (async_llm.py:280)[0m
+[ts] [38;20m[2026-11-29 12:12:50,461  ATTN TP RANK 0] - INFO - [PrefillBoundary] request=HEALTH_CHECK_1795954370.459769 start=0 replay=0 replay_range=[0,0) forward_range=[0,1) (batch_log.py:205)[0m
+[ts] [38;20m[2026-11-29 12:12:50,461  ATTN TP RANK 0] - INFO - Prefill batch. #dp-rank: 0, #new-seq: 1, #new-token: 1, #cached-token: 0, #running-req: 1, #queue-req: 0 (batch_log.py:213)[0m
+[ts] [38;20m[2026-11-29 12:12:50,461  ATTN TP RANK 0] - INFO - Device Pool Stats: total_lcm=1645 used_lcm=13 empty_lcm=1632 available_lcm=1638 active_lcm=7 (batch_log.py:157)[0m
+[ts] [38;20m[2026-11-29 12:12:50,461  ATTN TP RANK 0] - INFO - Host Cache Stats: total_lcm=411 used_lcm=7 free_lcm=404 cached_entries=8 pinned_entries=0 evictions=0 (batch_log.py:166)[0m
+[ts] [38;20m[2026-11-29 12:12:50,461  ATTN TP RANK 0] - INFO - Device Cache Stats: hits=0, misses=4, evictions=0 (batch_log.py:177)[0m
+[ts] [38;20m[2026-11-29 12:12:50,562  ATTN TP RANK 0] - INFO - Req: HEALTH_CHECK_1795954370.459769 Finish! Accept_num_tokens_avg: 0 (generation_output_processor.py:537)[0m
+[ts] [38;20m[2026-11-29 12:12:50,562 ] - INFO - Finish: obj=GenerateReqInput(sampling_params={'max_new_tokens': 1, 'temperature': 0.0}, input_extra_infos=None, user_rid='HEALTH_CHECK_1795954370.459769', rid='HEALTH_CHECK_1795954370.459769', return_logprob=False, logprob_start_len=-1, top_logprobs_num=0, token_ids_logprob=None, return_text_in_logprobs=False, logprob_format=None, stream=False, log_metrics=False, session_params=None, custom_logit_processor=None, return_hidden_states=False, bootstrap_host=None, bootstrap_port=None, bootstrap_room=None, data_parallel_rank=None), out={'meta_info': {'id': 'HEALTH_CHECK_1795954370.459769', 'finish_reason': {'type': 'length', 'length': 1}, 'prompt_tokens': 1, 'weight_version': 'default', 'completion_tokens': 1, 'cached_tokens': 0, 'e2e_latency': 0.10303306579589844}, 'output_extra_info': {'decode_prefix_len': 0}} (async_llm.py:391)[0m
+[smg] [2m2026-11-29 12:12:50[0m [31mERROR[0m [2msmg::response[0m[2m:[0m [2mmodel_gateway/src/middleware/logging.rs[0m[2m:[0m[2m128:[0m request failed with server error
+[ts] [38;20m[2026-11-29 12:12:50,970 ] - INFO - Receive: obj=GenerateReqInput(sampling_params={'max_new_tokens': 1, 'temperature': 0.0}, input_extra_infos=None, user_rid='HEALTH_CHECK_1795954370.9703588', rid='HEALTH_CHECK_1795954370.9703588', return_logprob=False, logprob_start_len=-1, top_logprobs_num=0, token_ids_logprob=None, return_text_in_logprobs=False, logprob_format=None, stream=False, log_metrics=False, session_params=None, custom_logit_processor=None, return_hidden_states=False, bootstrap_host=None, bootstrap_port=None, bootstrap_room=None, data_parallel_rank=None) (async_llm.py:280)[0m
+[ts] [38;20m[2026-11-29 12:12:50,971  ATTN TP RANK 0] - INFO - [PrefillBoundary] request=HEALTH_CHECK_1795954370.9703588 start=0 replay=0 replay_range=[0,0) forward_range=[0,1) (batch_log.py:205)[0m
+[ts] [38;20m[2026-11-29 12:12:50,971  ATTN TP RANK 0] - INFO - Prefill batch. #dp-rank: 0, #new-seq: 1, #new-token: 1, #cached-token: 0, #running-req: 1, #queue-req: 0 (batch_log.py:213)[0m
+[ts] [38;20m[2026-11-29 12:12:50,971  ATTN TP RANK 0] - INFO - Device Pool Stats: total_lcm=1645 used_lcm=13 empty_lcm=1632 available_lcm=1638 active_lcm=7 (batch_log.py:157)[0m
+[ts] [38;20m[2026-11-29 12:12:50,971  ATTN TP RANK 0] - INFO - Host Cache Stats: total_lcm=411 used_lcm=7 free_lcm=404 cached_entries=8 pinned_entries=0 evictions=0 (batch_log.py:166)[0m
+[ts] [38;20m[2026-11-29 12:12:50,971  ATTN TP RANK 0] - INFO - Device Cache Stats: hits=0, misses=5, evictions=0 (batch_log.py:177)[0m
+[ts] [38;20m[2026-11-29 12:12:51,063  ATTN TP RANK 0] - INFO - Req: HEALTH_CHECK_1795954370.9703588 Finish! Accept_num_tokens_avg: 0 (generation_output_processor.py:537)[0m
+[ts] [38;20m[2026-11-29 12:12:51,064 ] - INFO - Finish: obj=GenerateReqInput(sampling_params={'max_new_tokens': 1, 'temperature': 0.0}, input_extra_infos=None, user_rid='HEALTH_CHECK_1795954370.9703588', rid='HEALTH_CHECK_1795954370.9703588', return_logprob=False, logprob_start_len=-1, top_logprobs_num=0, token_ids_logprob=None, return_text_in_logprobs=False, logprob_format=None, stream=False, log_metrics=False, session_params=None, custom_logit_processor=None, return_hidden_states=False, bootstrap_host=None, bootstrap_port=None, bootstrap_room=None, data_parallel_rank=None), out={'meta_info': {'id': 'HEALTH_CHECK_1795954370.9703588', 'finish_reason': {'type': 'length', 'length': 1}, 'prompt_tokens': 1, 'weight_version': 'default', 'completion_tokens': 1, 'cached_tokens': 0, 'e2e_latency': 0.09355664253234863}, 'output_extra_info': {'decode_prefix_len': 0}} (async_llm.py:391)[0m
+ts serve ready on http://127.0.0.1:8012
+[38;20m[2026-11-29 12:12:51,657 None] - INFO - Starting TokenSpeed HTTP server on 127.0.0.1:8013 (gateway: http://127.0.0.1:8012, engine gRPC: 127.0.0.1:43449, weight transfer: http://127.0.0.1:56015) (control_server.py:567)[0m
+ts control server ready on http://127.0.0.1:8013
+[ts] [2026-11-29 12:12:53] Generate request cmpl-maJuh1NKz3yCUxJpIiGmEzrv-01a22738-f1c1-76f1-99ad-ceef9ec48d85 (stream=False)
+[ts] [38;20m[2026-11-29 12:12:53,058 ] - INFO - Receive: obj=GenerateReqInput(sampling_params={'max_new_tokens': 16, 'temperature': 0.0, 'top_p': 1.0, 'top_k': -1, 'min_p': 0.0, 'frequency_penalty': 0.0, 'presence_penalty': 0.0, 'repetition_penalty': 1.0, 'skip_special_tokens': True, 'spaces_between_special_tokens': True, 'ignore_eos': False, 'no_stop_trim': False, 'n': 1}, input_extra_infos=None, user_rid='cmpl-maJuh1NKz3yCUxJpIiGmEzrv-01a22738-f1c1-76f1-99ad-ceef9ec48d85', rid='cmpl-maJuh1NKz3yCUxJpIiGmEzrv-01a22738-f1c1-76f1-99ad-ceef9ec48d85', return_logprob=False, logprob_start_len=-1, top_logprobs_num=0, token_ids_logprob=None, return_text_in_logprobs=False, logprob_format=None, stream=False, log_metrics=True, session_params=None, custom_logit_processor=None, return_hidden_states=False, bootstrap_host=None, bootstrap_port=None, bootstrap_room=None, data_parallel_rank=None) (async_llm.py:280)[0m
+[ts] [38;20m[2026-11-29 12:12:53,061  ATTN TP RANK 0] - INFO - [PrefillBoundary] request=cmpl-maJuh1NKz3yCUxJpIiGmEzrv-01a22738-f1c1-76f1-99ad-ceef9ec48d85 start=0 replay=0 replay_range=[0,0) forward_range=[0,572) (batch_log.py:205)[0m
+[ts] [38;20m[2026-11-29 12:12:53,061  ATTN TP RANK 0] - INFO - Prefill batch. #dp-rank: 0, #new-seq: 1, #new-token: 572, #cached-token: 0, #running-req: 1, #queue-req: 0 (batch_log.py:213)[0m
+[ts] [38;20m[2026-11-29 12:12:53,061  ATTN TP RANK 0] - INFO - Device Pool Stats: total_lcm=1645 used_lcm=13 empty_lcm=1632 available_lcm=1638 active_lcm=7 (batch_log.py:157)[0m
+[ts] [38;20m[2026-11-29 12:12:53,061  ATTN TP RANK 0] - INFO - Host Cache Stats: total_lcm=411 used_lcm=7 free_lcm=404 cached_entries=8 pinned_entries=0 evictions=0 (batch_log.py:166)[0m
+[ts] [38;20m[2026-11-29 12:12:53,061  ATTN TP RANK 0] - INFO - Device Cache Stats: hits=0, misses=6, evictions=0 (batch_log.py:177)[0m
+[ts] [38;20m[2026-11-29 12:12:57,311  ATTN TP RANK 0] - INFO - [L2] writeback started: operations=1 blocks=8 pinned=True (executor.py:1306)[0m
+[ts] [31;20m[2026-11-29 12:12:57,342  ATTN TP RANK 1] - ERROR - Scheduler hit an exception: Traceback (most recent call last):
+[ts]   File "/home/u2601112087/hw4/tokenspeed/python/tokenspeed/runtime/engine/event_loop.py", line 1536, in run_event_loop
+[ts]     event_loop.event_loop()
+[ts]   File "/home/u2601112087/hw4/tokenspeed/python/tokenspeed/runtime/engine/event_loop.py", line 1316, in event_loop
+[ts]     request_changes.extend(self._commit_forward_results(fo, res))
+[ts]                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[ts]   File "/home/u2601112087/hw4/tokenspeed/python/tokenspeed/runtime/engine/event_loop.py", line 965, in _commit_forward_results
+[ts]     results = pending.result()
+[ts]               ^^^^^^^^^^^^^^^^
+[ts]   File "/home/u2601112087/hw4/tokenspeed/python/tokenspeed/runtime/execution/types.py", line 256, in result
+[ts]     results = self._future.result()
+[ts]               ^^^^^^^^^^^^^^^^^^^^^
+[ts]   File "/usr/lib64/python3.11/concurrent/futures/_base.py", line 456, in result
+[ts]     return self.__get_result()
+[ts]            ^^^^^^^^^^^^^^^^^^^
+[ts]   File "/usr/lib64/python3.11/concurrent/futures/_base.py", line 401, in __get_result
+[ts]     raise self._exception
+[ts]   File "/home/u2601112087/hw4/tokenspeed/python/tokenspeed/runtime/execution/forward_thread.py", line 168, in _run
+[ts]     future.set_result(fn())
+[ts]                       ^^^^
+[ts]   File "/home/u2601112087/hw4/tokenspeed/python/tokenspeed/runtime/execution/device.py", line 541, in _forward
+[ts]     return executor.execute_forward_op(
+[ts]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[ts]   File "/home/u2601112087/hw4/tokenspeed/python/tokenspeed/runtime/execution/model_executor.py", line 2354, in execute_forward_op
+[ts]     ) = self.forward_step(
+[ts]         ^^^^^^^^^^^^^^^^^^
+[ts]   File "/home/u2601112087/hw4/tokenspeed/python/tokenspeed/runtime/execution/forward_step.py", line 1190, in __call__
+[ts]     result = self._forward_func(bs=bs, ctx=ctx, sampling_info=sampling_info)
+[ts]              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[ts]   File "/home/u2601112087/venvs/tokenspeed/lib64/python3.11/site-packages/torch/utils/_contextlib.py", line 116, in decorate_context
+[ts]     return func(*args, **kwargs)
+[ts]            ^^^^^^^^^^^^^^^^^^^^^
+[ts]   File "/home/u2601112087/hw4/tokenspeed/python/tokenspeed/runtime/execution/model_executor.py", line 1594, in _forward_step
+[ts]     logits_output = self._run_target_forward(ctx)
+[ts]                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[ts]   File "/home/u2601112087/hw4/tokenspeed/python/tokenspeed/runtime/utils/nvtx.py", line 101, in wrapper
+[ts]     return func(*args, **kwargs)
+[ts]            ^^^^^^^^^^^^^^^^^^^^^
+[ts]   File "/home/u2601112087/hw4/tokenspeed/python/tokenspeed/runtime/execution/model_executor.py", line 1300, in _run_target_forward
+[ts]     return self.model_runner.forward(
+[ts]            ^^^^^^^^^^^^^^^^^^^^^^^^^^
+[ts]   File "/home/u2601112087/hw4/tokenspeed/python/tokenspeed/runtime/execution/model_runner.py", line 345, in forward
+[ts]     return self.model.forward(
+[ts]            ^^^^^^^^^^^^^^^^^^^
+[ts]   File "/home/u2601112087/venvs/tokenspeed/lib64/python3.11/site-packages/torch/utils/_contextlib.py", line 116, in decorate_context
+[ts]     return func(*args, **kwargs)
+[ts]            ^^^^^^^^^^^^^^^^^^^^^
+[ts]   File "/home/u2601112087/hw4/tokenspeed/python/tokenspeed/runtime/models/qwen3_5.py", line 1593, in forward
+[ts]     return super().forward(
+[ts]            ^^^^^^^^^^^^^^^^
+[ts]   File "/home/u2601112087/venvs/tokenspeed/lib64/python3.11/site-packages/torch/utils/_contextlib.py", line 116, in decorate_context
+[ts]     return func(*args, **kwargs)
+[ts]            ^^^^^^^^^^^^^^^^^^^^^
+[ts]   File "/home/u2601112087/hw4/tokenspeed/python/tokenspeed/runtime/models/base/causal_lm.py", line 323, in forward
+[ts]     hidden_states, aux_hidden_states = self.model(
+[ts]                                        ^^^^^^^^^^^
+[ts]   File "/home/u2601112087/venvs/tokenspeed/lib64/python3.11/site-packages/torch/nn/modules/module.py", line 1739, in _wrapped_call_impl
+[ts]     return self._call_impl(*args, **kwargs)
+[ts]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[ts]   File "/home/u2601112087/venvs/tokenspeed/lib64/python3.11/site-packages/torch/nn/modules/module.py", line 1750, in _call_impl
+[ts]     return forward_call(*args, **kwargs)
+[ts]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[ts]   File "/home/u2601112087/venvs/tokenspeed/lib64/python3.11/site-packages/torch/utils/_contextlib.py", line 116, in decorate_context
+[ts]     return func(*args, **kwargs)
+[ts]            ^^^^^^^^^^^^^^^^^^^^^
+[ts]   File "/home/u2601112087/hw4/tokenspeed/python/tokenspeed/runtime/models/qwen3_5.py", line 1122, in forward
+[ts]     hidden_states, residual = layer(
+[ts]                               ^^^^^^
+[ts]   File "/home/u2601112087/venvs/tokenspeed/lib64/python3.11/site-packages/torch/nn/modules/module.py", line 1739, in _wrapped_call_impl
+[ts]     return self._call_impl(*args, **kwargs)
+[ts]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[ts]   File "/home/u2601112087/venvs/tokenspeed/lib64/python3.11/site-packages/torch/nn/modules/module.py", line 1750, in _call_impl
+[ts]     return forward_call(*args, **kwargs)
+[ts]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[ts]   File "/home/u2601112087/hw4/tokenspeed/python/tokenspeed/runtime/models/qwen3_5.py", line 965, in forward
+[ts]     hidden_states = self.self_attention(
+[ts]                     ^^^^^^^^^^^^^^^^^^^^
+[ts]   File "/home/u2601112087/hw4/tokenspeed/python/tokenspeed/runtime/models/qwen3_5.py", line 928, in self_attention
+[ts]     attn_output = self._attn(positions, q, k, v, gate, ctx)
+[ts]                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[ts]   File "/home/u2601112087/hw4/tokenspeed/python/tokenspeed/runtime/models/qwen3_5.py", line 915, in _attn
+[ts]     attn_output = self.attn(q, k, v, positions, ctx, **kwargs)
+[ts]                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[ts]   File "/home/u2601112087/venvs/tokenspeed/lib64/python3.11/site-packages/torch/nn/modules/module.py", line 1739, in _wrapped_call_impl
+[ts]     return self._call_impl(*args, **kwargs)
+[ts]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[ts]   File "/home/u2601112087/venvs/tokenspeed/lib64/python3.11/site-packages/torch/nn/modules/module.py", line 1750, in _call_impl
+[ts]     return forward_call(*args, **kwargs)
+[ts]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[ts]   File "/home/u2601112087/hw4/tokenspeed/python/tokenspeed/runtime/layers/paged_attention.py", line 208, in forward
+[ts]     return self.attend(q, k, v, ctx, **kwargs)
+[ts]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[ts]   File "/home/u2601112087/hw4/tokenspeed/python/tokenspeed/runtime/execution/breakable_cuda_graph.py", line 458, in wrapper
+[ts]     return method(*args, **kwargs)
+[ts]            ^^^^^^^^^^^^^^^^^^^^^^^
+[ts]   File "/home/u2601112087/hw4/tokenspeed/python/tokenspeed/runtime/layers/paged_attention.py", line 226, in attend
+[ts]     return ctx.attn_backend.forward(
+[ts]            ^^^^^^^^^^^^^^^^^^^^^^^^^
+[ts]   File "/home/u2601112087/hw4/tokenspeed/python/tokenspeed/runtime/layers/attention/backends/hybrid/linear.py", line 256, in forward
+[ts]     return forward(
+[ts]            ^^^^^^^^
+[ts]   File "/home/u2601112087/hw4/tokenspeed/python/tokenspeed/runtime/execution/breakable_cuda_graph.py", line 458, in wrapper
+[ts]     return method(*args, **kwargs)
+[ts]            ^^^^^^^^^^^^^^^^^^^^^^^
+[ts]   File "/home/u2601112087/hw4/tokenspeed/python/tokenspeed/runtime/layers/attention/backends/hybrid/linear.py", line 273, in _forward_break
+[ts]     return self._forward(*args, **kwargs)
+[ts]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[ts]   File "/home/u2601112087/hw4/tokenspeed/python/tokenspeed/runtime/layers/attention/backends/hybrid/linear.py", line 314, in _forward
+[ts]     ret = backend.forward_decode(
+[ts]           ^^^^^^^^^^^^^^^^^^^^^^^
+[ts]   File "/home/u2601112087/hw4/tokenspeed/python/tokenspeed/runtime/layers/attention/backends/paged/router.py", line 1034, in forward_decode
+[ts]     return leaf.forward_decode(
+[ts]            ^^^^^^^^^^^^^^^^^^^^
+[ts]   File "/home/u2601112087/hw4/tokenspeed/python/tokenspeed/runtime/layers/attention/backends/paged/mha.py", line 287, in forward_decode
+[ts]     output = mha_decode_with_kvcache(
+[ts]              ^^^^^^^^^^^^^^^^^^^^^^^^
+[ts]   File "/home/u2601112087/hw4/tokenspeed/tokenspeed-kernel/python/tokenspeed_kernel/ops/attention/mha/__init__.py", line 513, in mha_decode_with_kvcache
+[ts]     return kernel(
+[ts]            ^^^^^^^
+[ts]   File "/home/u2601112087/hw4/tokenspeed/tokenspeed-kernel/python/tokenspeed_kernel/selection.py", line 73, in __call__
+[ts]     return self.impl(*args, **kwargs)
+[ts]            ^^^^^^^^^^^^^^^^^^^^^^^^^^
+[ts]   File "/home/u2601112087/hw4/tokenspeed/tokenspeed-kernel/python/tokenspeed_kernel/ops/attention/mha/triton.py", line 274, in torch_npu_mha_decode_with_kvcache
+[ts]     return _mha_decode_with_kvcache(**kwargs)
+[ts]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[ts]   File "/home/u2601112087/hw4/tokenspeed/tokenspeed-kernel-npu/python/tokenspeed_kernel_npu/ops/mha.py", line 225, in mha_decode_with_kvcache
+[ts]     output, _ = torch_npu.npu_fused_infer_attention_score(
+[ts]                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[ts]   File "/home/u2601112087/venvs/tokenspeed/lib64/python3.11/site-packages/torch/_ops.py", line 1123, in __call__
+[ts]     return self._op(*args, **(kwargs or {}))
+[ts]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[ts] RuntimeError: npu_fused_infer_attention_score_symint:build/CMakeFiles/torch_npu.dir/compiler_depend.ts:208 NPU function error: call aclnnFusedInferAttentionScoreV3 failed, error code is 561002
+[ts] [ERROR] 2026-11-29-12:12:57 (PID:1759375, Device:1, RankID:-1) ERR00100 PTA call acl api failed.
+[ts] EZ9999: Inner Error!
+[ts] EZ9999[PID: 1759375] 2026-11-29-12:12:57.329.760 (EZ9999):  the key/value's actual sequence lengths(0) is 1144, it should be in range [0, KV_S(1024)].[FUNC:CheckFeatureActualSeqLensKvData][FILE:fused_infer_attention_score_tiling_check_feature.cpp][LINE:958]
+[ts]         TraceBack (most recent call last):
+[ts]        FusedInferAttentionScore do tiling failed, ret is -1.
+[ts]        Check NnopbaseExecutorDoTiling(executor) failed
+[ts]        Check NnopbaseExecutorTilingAndUpdateBinInfo(executor) failed
+[ts]        Check NnopbaseExecutorMatchCache(executor) failed
+[ts]        Check NnopbaseRunForWorkspace(*executor, workspaceSize) failed
+[ts] 
+[ts]  (event_loop.py:1540)[0m
+[ts] [33;20m[2026-11-29 12:12:57,343  ATTN TP RANK 1] - WARNING - Scheduler exiting: rank=1 pid=1759375 shutdown_requested=False signal=None (event_loop.py:1546)[0m
+[ts] [31;20m[2026-11-29 12:12:57,343  ATTN TP RANK 0] - ERROR - Scheduler hit an exception: Traceback (most recent call last):
+[ts]   File "/home/u2601112087/hw4/tokenspeed/python/tokenspeed/runtime/engine/event_loop.py", line 1536, in run_event_loop
+[ts]     event_loop.event_loop()
+[ts]   File "/home/u2601112087/hw4/tokenspeed/python/tokenspeed/runtime/engine/event_loop.py", line 1316, in event_loop
+[ts]     request_changes.extend(self._commit_forward_results(fo, res))
+[ts]                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[ts]   File "/home/u2601112087/hw4/tokenspeed/python/tokenspeed/runtime/engine/event_loop.py", line 965, in _commit_forward_results
+[ts]     results = pending.result()
+[ts]               ^^^^^^^^^^^^^^^^
+[ts]   File "/home/u2601112087/hw4/tokenspeed/python/tokenspeed/runtime/execution/types.py", line 256, in result
+[ts]     results = self._future.result()
+[ts]               ^^^^^^^^^^^^^^^^^^^^^
+[ts]   File "/usr/lib64/python3.11/concurrent/futures/_base.py", line 456, in result
+[ts]     return self.__get_result()
+[ts]            ^^^^^^^^^^^^^^^^^^^
+[ts]   File "/usr/lib64/python3.11/concurrent/futures/_base.py", line 401, in __get_result
+[ts]     raise self._exception
+[ts]   File "/home/u2601112087/hw4/tokenspeed/python/tokenspeed/runtime/execution/forward_thread.py", line 168, in _run
+[ts]     future.set_result(fn())
+[ts]                       ^^^^
+[ts]   File "/home/u2601112087/hw4/tokenspeed/python/tokenspeed/runtime/execution/device.py", line 541, in _forward
+[ts]     return executor.execute_forward_op(
+[ts]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[ts]   File "/home/u2601112087/hw4/tokenspeed/python/tokenspeed/runtime/execution/model_executor.py", line 2354, in execute_forward_op
+[ts]     ) = self.forward_step(
+[ts]         ^^^^^^^^^^^^^^^^^^
+[ts]   File "/home/u2601112087/hw4/tokenspeed/python/tokenspeed/runtime/execution/forward_step.py", line 1190, in __call__
+[ts]     result = self._forward_func(bs=bs, ctx=ctx, sampling_info=sampling_info)
+[ts]              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[ts]   File "/home/u2601112087/venvs/tokenspeed/lib64/python3.11/site-packages/torch/utils/_contextlib.py", line 116, in decorate_context
+[ts]     return func(*args, **kwargs)
+[ts]            ^^^^^^^^^^^^^^^^^^^^^
+[ts]   File "/home/u2601112087/hw4/tokenspeed/python/tokenspeed/runtime/execution/model_executor.py", line 1594, in _forward_step
+[ts]     logits_output = self._run_target_forward(ctx)
+[ts]                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[ts]   File "/home/u2601112087/hw4/tokenspeed/python/tokenspeed/runtime/utils/nvtx.py", line 101, in wrapper
+[ts]     return func(*args, **kwargs)
+[ts]            ^^^^^^^^^^^^^^^^^^^^^
+[ts]   File "/home/u2601112087/hw4/tokenspeed/python/tokenspeed/runtime/execution/model_executor.py", line 1300, in _run_target_forward
+[ts]     return self.model_runner.forward(
+[ts]            ^^^^^^^^^^^^^^^^^^^^^^^^^^
+[ts]   File "/home/u2601112087/hw4/tokenspeed/python/tokenspeed/runtime/execution/model_runner.py", line 345, in forward
+[ts]     return self.model.forward(
+[ts]            ^^^^^^^^^^^^^^^^^^^
+[ts]   File "/home/u2601112087/venvs/tokenspeed/lib64/python3.11/site-packages/torch/utils/_contextlib.py", line 116, in decorate_context
+[ts]     return func(*args, **kwargs)
+[ts]            ^^^^^^^^^^^^^^^^^^^^^
+[ts]   File "/home/u2601112087/hw4/tokenspeed/python/tokenspeed/runtime/models/qwen3_5.py", line 1593, in forward
+[ts]     return super().forward(
+[ts]            ^^^^^^^^^^^^^^^^
+[ts]   File "/home/u2601112087/venvs/tokenspeed/lib64/python3.11/site-packages/torch/utils/_contextlib.py", line 116, in decorate_context
+[ts]     return func(*args, **kwargs)
+[ts]            ^^^^^^^^^^^^^^^^^^^^^
+[ts]   File "/home/u2601112087/hw4/tokenspeed/python/tokenspeed/runtime/models/base/causal_lm.py", line 323, in forward
+[ts]     hidden_states, aux_hidden_states = self.model(
+[ts]                                        ^^^^^^^^^^^
+[ts]   File "/home/u2601112087/venvs/tokenspeed/lib64/python3.11/site-packages/torch/nn/modules/module.py", line 1739, in _wrapped_call_impl
+[ts]     return self._call_impl(*args, **kwargs)
+[ts]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[ts]   File "/home/u2601112087/venvs/tokenspeed/lib64/python3.11/site-packages/torch/nn/modules/module.py", line 1750, in _call_impl
+[ts]     return forward_call(*args, **kwargs)
+[ts]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[ts]   File "/home/u2601112087/venvs/tokenspeed/lib64/python3.11/site-packages/torch/utils/_contextlib.py", line 116, in decorate_context
+[ts]     return func(*args, **kwargs)
+[ts]            ^^^^^^^^^^^^^^^^^^^^^
+[ts]   File "/home/u2601112087/hw4/tokenspeed/python/tokenspeed/runtime/models/qwen3_5.py", line 1122, in forward
+[ts]     hidden_states, residual = layer(
+[ts]                               ^^^^^^
+[ts]   File "/home/u2601112087/venvs/tokenspeed/lib64/python3.11/site-packages/torch/nn/modules/module.py", line 1739, in _wrapped_call_impl
+[ts]     return self._call_impl(*args, **kwargs)
+[ts]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[ts]   File "/home/u2601112087/venvs/tokenspeed/lib64/python3.11/site-packages/torch/nn/modules/module.py", line 1750, in _call_impl
+[ts]     return forward_call(*args, **kwargs)
+[ts]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[ts]   File "/home/u2601112087/hw4/tokenspeed/python/tokenspeed/runtime/models/qwen3_5.py", line 965, in forward
+[ts]     hidden_states = self.self_attention(
+[ts]                     ^^^^^^^^^^^^^^^^^^^^
+[ts]   File "/home/u2601112087/hw4/tokenspeed/python/tokenspeed/runtime/models/qwen3_5.py", line 928, in self_attention
+[ts]     attn_output = self._attn(positions, q, k, v, gate, ctx)
+[ts]                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[ts]   File "/home/u2601112087/hw4/tokenspeed/python/tokenspeed/runtime/models/qwen3_5.py", line 915, in _attn
+[ts]     attn_output = self.attn(q, k, v, positions, ctx, **kwargs)
+[ts]                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[ts]   File "/home/u2601112087/venvs/tokenspeed/lib64/python3.11/site-packages/torch/nn/modules/module.py", line 1739, in _wrapped_call_impl
+[ts]     return self._call_impl(*args, **kwargs)
+[ts]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[ts]   File "/home/u2601112087/venvs/tokenspeed/lib64/python3.11/site-packages/torch/nn/modules/module.py", line 1750, in _call_impl
+[ts]     return forward_call(*args, **kwargs)
+[ts]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[ts]   File "/home/u2601112087/hw4/tokenspeed/python/tokenspeed/runtime/layers/paged_attention.py", line 208, in forward
+[ts]     return self.attend(q, k, v, ctx, **kwargs)
+[ts]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[ts]   File "/home/u2601112087/hw4/tokenspeed/python/tokenspeed/runtime/execution/breakable_cuda_graph.py", line 458, in wrapper
+[ts]     return method(*args, **kwargs)
+[ts]            ^^^^^^^^^^^^^^^^^^^^^^^
+[ts]   File "/home/u2601112087/hw4/tokenspeed/python/tokenspeed/runtime/layers/paged_attention.py", line 226, in attend
+[ts]     return ctx.attn_backend.forward(
+[ts]            ^^^^^^^^^^^^^^^^^^^^^^^^^
+[ts]   File "/home/u2601112087/hw4/tokenspeed/python/tokenspeed/runtime/layers/attention/backends/hybrid/linear.py", line 256, in forward
+[ts]     return forward(
+[ts]            ^^^^^^^^
+[ts]   File "/home/u2601112087/hw4/tokenspeed/python/tokenspeed/runtime/execution/breakable_cuda_graph.py", line 458, in wrapper
+[ts]     return method(*args, **kwargs)
+[ts]            ^^^^^^^^^^^^^^^^^^^^^^^
+[ts]   File "/home/u2601112087/hw4/tokenspeed/python/tokenspeed/runtime/layers/attention/backends/hybrid/linear.py", line 273, in _forward_break
+[ts]     return self._forward(*args, **kwargs)
+[ts]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[ts]   File "/home/u2601112087/hw4/tokenspeed/python/tokenspeed/runtime/layers/attention/backends/hybrid/linear.py", line 314, in _forward
+[ts]     ret = backend.forward_decode(
+[ts]           ^^^^^^^^^^^^^^^^^^^^^^^
+[ts]   File "/home/u2601112087/hw4/tokenspeed/python/tokenspeed/runtime/layers/attention/backends/paged/router.py", line 1034, in forward_decode
+[ts]     return leaf.forward_decode(
+[ts]            ^^^^^^^^^^^^^^^^^^^^
+[ts]   File "/home/u2601112087/hw4/tokenspeed/python/tokenspeed/runtime/layers/attention/backends/paged/mha.py", line 287, in forward_decode
+[ts]     output = mha_decode_with_kvcache(
+[ts]              ^^^^^^^^^^^^^^^^^^^^^^^^
+[ts]   File "/home/u2601112087/hw4/tokenspeed/tokenspeed-kernel/python/tokenspeed_kernel/ops/attention/mha/__init__.py", line 513, in mha_decode_with_kvcache
+[ts]     return kernel(
+[ts]            ^^^^^^^
+[ts]   File "/home/u2601112087/hw4/tokenspeed/tokenspeed-kernel/python/tokenspeed_kernel/selection.py", line 73, in __call__
+[ts]     return self.impl(*args, **kwargs)
+[ts]            ^^^^^^^^^^^^^^^^^^^^^^^^^^
+[ts]   File "/home/u2601112087/hw4/tokenspeed/tokenspeed-kernel/python/tokenspeed_kernel/ops/attention/mha/triton.py", line 274, in torch_npu_mha_decode_with_kvcache
+[ts]     return _mha_decode_with_kvcache(**kwargs)
+[ts]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[ts]   File "/home/u2601112087/hw4/tokenspeed/tokenspeed-kernel-npu/python/tokenspeed_kernel_npu/ops/mha.py", line 225, in mha_decode_with_kvcache
+[ts]     output, _ = torch_npu.npu_fused_infer_attention_score(
+[ts]                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[ts]   File "/home/u2601112087/venvs/tokenspeed/lib64/python3.11/site-packages/torch/_ops.py", line 1123, in __call__
+[ts]     return self._op(*args, **(kwargs or {}))
+[ts]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[ts] RuntimeError: npu_fused_infer_attention_score_symint:build/CMakeFiles/torch_npu.dir/compiler_depend.ts:208 NPU function error: call aclnnFusedInferAttentionScoreV3 failed, error code is 561002
+[ts] [ERROR] 2026-11-29-12:12:57 (PID:1759374, Device:0, RankID:-1) ERR00100 PTA call acl api failed.
+[ts] EZ9999: Inner Error!
+[ts] EZ9999[PID: 1759374] 2026-11-29-12:12:57.331.222 (EZ9999):  the key/value's actual sequence lengths(0) is 1144, it should be in range [0, KV_S(1024)].[FUNC:CheckFeatureActualSeqLensKvData][FILE:fused_infer_attention_score_tiling_check_feature.cpp][LINE:958]
+[ts]         TraceBack (most recent call last):
+[ts]        FusedInferAttentionScore do tiling failed, ret is -1.
+[ts]        Check NnopbaseExecutorDoTiling(executor) failed
+[ts]        Check NnopbaseExecutorTilingAndUpdateBinInfo(executor) failed
+[ts]        Check NnopbaseExecutorMatchCache(executor) failed
+[ts]        Check NnopbaseRunForWorkspace(*executor, workspaceSize) failed
+[ts] 
+[ts]  (event_loop.py:1540)[0m
+[ts] [33;20m[2026-11-29 12:12:57,343  ATTN TP RANK 0] - WARNING - Scheduler exiting: rank=0 pid=1759374 shutdown_requested=False signal=None (event_loop.py:1546)[0m
+[smg] [2m2026-11-29 12:12:57[0m [31mERROR[0m [2msmg::routers::grpc::common::stages::request_execution[0m[2m:[0m [2mmodel_gateway/src/routers/grpc/common/stages/request_execution.rs[0m[2m:[0m[2m661:[0m Failed to start generation [3mfunction[0m[2m=[0m"execute_single" [3merror[0m[2m=[0mcode: 'Unknown error', message: "transport error", source: tonic::transport::Error(Transport, hyper::Error(Io, Custom { kind: BrokenPipe, error: "stream closed because of a broken pipe" }))
+[smg] [2m2026-11-29 12:12:57[0m [31mERROR[0m [2msmg::routers::grpc::pipeline[0m[2m:[0m [2mmodel_gateway/src/routers/grpc/pipeline.rs[0m[2m:[0m[2m630:[0m pipeline attempt failed [3mattempt[0m[2m=[0m0 [3mstatus[0m[2m=[0m500 Internal Server Error
+[smg] [2m2026-11-29 12:12:57[0m [31mERROR[0m [2msmg::response[0m[2m:[0m [2mmodel_gateway/src/middleware/logging.rs[0m[2m:[0m[2m128:[0m request failed with server error
+[ts] nanobind: leaked 5 instances!
+[ts]  - leaked instance 0xaaab43fe42e8 of type "tokenspeed_scheduler.tokenspeed_scheduler_ext.Scheduler"
+[ts]  - leaked instance 0xfffcb1183948 of type "tokenspeed_scheduler.tokenspeed_scheduler_ext.CacheGroupConfig"
+[ts]  - leaked instance 0xfffcb1181188 of type "tokenspeed_scheduler.tokenspeed_scheduler_ext.CacheGroupConfig"
+[ts]  - leaked instance 0xfffcb1183ac8 of type "tokenspeed_scheduler.tokenspeed_scheduler_ext.CacheGroupConfig"
+[ts]  - leaked instance 0xfffcb11839a8 of type "tokenspeed_scheduler.tokenspeed_scheduler_ext.CacheGroupConfig"
+[ts] nanobind: leaked 34 types!
+[ts]  - leaked type "tokenspeed_scheduler.tokenspeed_scheduler_ext.RequestSpec"
+[ts]  - leaked type "tokenspeed_scheduler.tokenspeed_scheduler_ext.Scheduler"
+[ts]  - leaked type "tokenspeed_scheduler.tokenspeed_scheduler_ext.Cache.PrefetchDoneEvent"
+[ts]  - leaked type "tokenspeed_scheduler.tokenspeed_scheduler_ext.PD.BootstrappedEvent"
+[ts]  - leaked type "tokenspeed_scheduler.tokenspeed_scheduler_ext.Cache.PrefetchOp"
+[ts]  - leaked type "tokenspeed_scheduler.tokenspeed_scheduler_ext.PD.SucceededEvent"
+[ts]  - leaked type "tokenspeed_scheduler.tokenspeed_scheduler_ext.ForwardEvent.Finish"
+[ts]  - leaked type "tokenspeed_scheduler.tokenspeed_scheduler_ext.KVEvent.BlockStored"
+[ts]  - leaked type "tokenspeed_scheduler.tokenspeed_scheduler_ext.Cache.SnapshotOp"
+[ts]  - leaked type "tokenspeed_scheduler.tokenspeed_scheduler_ext.ForwardEvent.Abort"
+[ts]  - ... skipped remainder
+[ts] nanobind: leaked 231 functions!
+[ts]  - leaked function ""
+[ts]  - leaked function ""
+[ts]  - leaked function "tail_entries"
+[ts]  - leaked function ""
+[ts]  - leaked function ""
+[ts]  - leaked function "__init__"
+[ts]  - leaked function "__init__"
+[ts]  - leaked function "active_lcm_blocks"
+[ts]  - leaked function "__init__"
+[ts]  - leaked function "prefix_hashes_for_tokens"
+[ts]  - ... skipped remainder
+[ts] nanobind: this is likely caused by a reference counting issue in the binding code.
+[ts] See https://nanobind.readthedocs.io/en/latest/refleaks.htmlnanobind: leaked 5 instances!
+[ts]  - leaked instance 0xfffc8f005548 of type "tokenspeed_scheduler.tokenspeed_scheduler_ext.CacheGroupConfig"
+[ts]  - leaked instance 0xaaab30430c68 of type "tokenspeed_scheduler.tokenspeed_scheduler_ext.Scheduler"
+[ts]  - leaked instance 0xfffc8f0079a8 of type "tokenspeed_scheduler.tokenspeed_scheduler_ext.CacheGroupConfig"
+[ts]  - leaked instance 0xfffc8f007948 of type "tokenspeed_scheduler.tokenspeed_scheduler_ext.CacheGroupConfig"
+[ts]  - leaked instance 0xfffc8f007ac8 of type "tokenspeed_scheduler.tokenspeed_scheduler_ext.CacheGroupConfig"
+[ts] nanobind: leaked 34 types!
+[ts]  - leaked type "tokenspeed_scheduler.tokenspeed_scheduler_ext.RequestSpec"
+[ts]  - leaked type "tokenspeed_scheduler.tokenspeed_scheduler_ext.Scheduler"
+[ts]  - leaked type "tokenspeed_scheduler.tokenspeed_scheduler_ext.Cache.PrefetchDoneEvent"
+[ts]  - leaked type "tokenspeed_scheduler.tokenspeed_scheduler_ext.PD.BootstrappedEvent"
+[ts]  - leaked type "tokenspeed_scheduler.tokenspeed_scheduler_ext.Cache.PrefetchOp"
+[ts]  - leaked type "tokenspeed_scheduler.tokenspeed_scheduler_ext.PD.SucceededEvent"
+[ts]  - leaked type "tokenspeed_scheduler.tokenspeed_scheduler_ext.ForwardEvent.Finish"
+[ts]  - leaked type "tokenspeed_scheduler.tokenspeed_scheduler_ext.KVEvent.BlockStored"
+[ts]  - leaked type "tokenspeed_scheduler.tokenspeed_scheduler_ext.Cache.SnapshotOp"
+[ts]  - leaked type "tokenspeed_scheduler.tokenspeed_scheduler_ext.ForwardEvent.Abort"
+[ts]  - ... skipped remainder
+[ts] nanobind: leaked 231 functions!
+[ts]  - leaked function "pages_to_copy_arrays"
+[ts]  - leaked function ""
+[ts]  - leaked function ""
+[ts]  - leaked function ""
+[ts]  - leaked function "prefix_hashes_for_tokens"
+[ts]  - leaked function "clear_cache"
+[ts]  - leaked function "max_single_request_tokens"
+[ts]  - leaked function ""
+[ts]  - leaked function ""
+[ts]  - leaked function "empty_lcm_blocks"
+[ts]  - ... skipped remainder
+[ts] nanobind: this is likely caused by a reference counting issue in the binding code.
+Exception ignored in: <function BaseSubprocessTransport.__del__ at 0xffff94eb5bc0>
+Traceback (most recent call last):
+  File "/usr/lib64/python3.11/asyncio/base_subprocess.py", line 126, in __del__
+    self.close()
+  File "/usr/lib64/python3.11/asyncio/base_subprocess.py", line 104, in close
+    proto.pipe.close()
+  File "/usr/lib64/python3.11/asyncio/unix_events.py", line 566, in close
+    self._close(None)
+  File "/usr/lib64/python3.11/asyncio/unix_events.py", line 590, in _close
+    self._loop.call_soon(self._call_connection_lost, exc)
+  File "/usr/lib64/python3.11/asyncio/base_events.py", line 761, in call_soon
+    self._check_closed()
+  File "/usr/lib64/python3.11/asyncio/base_events.py", line 519, in _check_closed
+    raise RuntimeError('Event loop is closed')
+RuntimeError: Event loop is closed

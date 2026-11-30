@@ -2,9 +2,10 @@
 
 from __future__ import annotations
 
+import unittest
 from types import SimpleNamespace
 from unittest.mock import patch
-import unittest
+
 from tokenspeed.runtime.cache.l2.sizing import RetractionPoolRequest
 
 
@@ -84,12 +85,8 @@ class NPUCompactLayoutRoundTripTest(unittest.TestCase):
     def test_npu_executor_round_trip_restores_compact_layout_byte_exactly(self):
         torch = self.torch
 
-        first = torch.full(
-            (128,), 0xCC, dtype=torch.uint8, device="npu:0"
-        )
-        second = torch.full(
-            (128,), 0xCC, dtype=torch.uint8, device="npu:0"
-        )
+        first = torch.full((128,), 0xCC, dtype=torch.uint8, device="npu:0")
+        second = torch.full((128,), 0xCC, dtype=torch.uint8, device="npu:0")
 
         layout = self.CacheTransferLayout(
             num_lcm_blocks=4,
@@ -105,9 +102,7 @@ class NPUCompactLayoutRoundTripTest(unittest.TestCase):
                 self.CacheGroupLayout(
                     group_id="state",
                     cache_blocks_per_lcm_block=1,
-                    fields=(
-                        self.CacheField("layer.1.state", 0, 64, 10, 5),
-                    ),
+                    fields=(self.CacheField("layer.1.state", 0, 64, 10, 5),),
                 ),
             ),
             buffers=(first, second),
@@ -116,9 +111,7 @@ class NPUCompactLayoutRoundTripTest(unittest.TestCase):
 
         pool = _SyntheticPool(layout)
 
-        with patch.object(
-            self.executor_module, "_HOST_MEM_HEADROOM_BYTES", 0
-        ):
+        with patch.object(self.executor_module, "_HOST_MEM_HEADROOM_BYTES", 0):
             executor = self.executor_module.HostCacheExecutor(
                 pool,
                 draft_pool=None,
@@ -134,16 +127,12 @@ class NPUCompactLayoutRoundTripTest(unittest.TestCase):
 
         self.addCleanup(executor.shutdown)
 
-        full_k_one = torch.tensor(
-            [0x11, 0x12, 0x13, 0x14], dtype=torch.uint8
-        )
+        full_k_one = torch.tensor([0x11, 0x12, 0x13, 0x14], dtype=torch.uint8)
         full_v_one = torch.tensor(
             [0x21, 0x22, 0x23, 0x24, 0x25, 0x26],
             dtype=torch.uint8,
         )
-        full_k_four = torch.tensor(
-            [0x41, 0x42, 0x43, 0x44], dtype=torch.uint8
-        )
+        full_k_four = torch.tensor([0x41, 0x42, 0x43, 0x44], dtype=torch.uint8)
         full_v_four = torch.tensor(
             [0x51, 0x52, 0x53, 0x54, 0x55, 0x56],
             dtype=torch.uint8,
@@ -173,9 +162,7 @@ class NPUCompactLayoutRoundTripTest(unittest.TestCase):
         executor.write_stream.synchronize()
 
         write_results = executor.poll_results()
-        self.assertEqual(
-            [int(event.op_id) for event in write_results], [7]
-        )
+        self.assertEqual([int(event.op_id) for event in write_results], [7])
 
         # Destroy original Device data.
         first.fill_(0xEE)
@@ -198,16 +185,10 @@ class NPUCompactLayoutRoundTripTest(unittest.TestCase):
         torch.npu.synchronize()
 
         load_results = executor.poll_results()
-        self.assertEqual(
-            [int(event.op_id) for event in load_results], [9]
-        )
+        self.assertEqual([int(event.op_id) for event in load_results], [9])
 
-        expected_first = torch.full(
-            (128,), 0xEE, dtype=torch.uint8
-        )
-        expected_second = torch.full(
-            (128,), 0xEE, dtype=torch.uint8
-        )
+        expected_first = torch.full((128,), 0xEE, dtype=torch.uint8)
+        expected_second = torch.full((128,), 0xEE, dtype=torch.uint8)
 
         expected_first[24:28].copy_(full_k_one)
         expected_second[40:46].copy_(full_v_one)
@@ -238,9 +219,7 @@ class NPUCompactLayoutRoundTripTest(unittest.TestCase):
                 self.CacheGroupLayout(
                     group_id="state",
                     cache_blocks_per_lcm_block=1,
-                    fields=(
-                        self.CacheField("layer.1.state", 0, 64, 10, 5),
-                    ),
+                    fields=(self.CacheField("layer.1.state", 0, 64, 10, 5),),
                 ),
             ),
             buffers=(first, second),
@@ -249,9 +228,7 @@ class NPUCompactLayoutRoundTripTest(unittest.TestCase):
 
         pool = _SyntheticPool(layout)
 
-        with patch.object(
-            self.executor_module, "_HOST_MEM_HEADROOM_BYTES", 0
-        ):
+        with patch.object(self.executor_module, "_HOST_MEM_HEADROOM_BYTES", 0):
             executor = self.executor_module.HostCacheExecutor(
                 pool,
                 draft_pool=None,
@@ -267,16 +244,12 @@ class NPUCompactLayoutRoundTripTest(unittest.TestCase):
 
         self.addCleanup(executor.shutdown)
 
-        first[16:20] = torch.tensor(
-            [0x11, 0x12, 0x13, 0x14], dtype=torch.uint8
-        )
+        first[16:20] = torch.tensor([0x11, 0x12, 0x13, 0x14], dtype=torch.uint8)
         second[28:34] = torch.tensor(
             [0x21, 0x22, 0x23, 0x24, 0x25, 0x26],
             dtype=torch.uint8,
         )
-        first[40:44] = torch.tensor(
-            [0x41, 0x42, 0x43, 0x44], dtype=torch.uint8
-        )
+        first[40:44] = torch.tensor([0x41, 0x42, 0x43, 0x44], dtype=torch.uint8)
         second[64:70] = torch.tensor(
             [0x51, 0x52, 0x53, 0x54, 0x55, 0x56],
             dtype=torch.uint8,
@@ -289,9 +262,7 @@ class NPUCompactLayoutRoundTripTest(unittest.TestCase):
         torch.npu.synchronize()
 
         prerequisite_stream = torch.npu.Stream()
-        scratch = torch.zeros(
-            (4096, 4096), dtype=torch.float32, device="npu:0"
-        )
+        scratch = torch.zeros((4096, 4096), dtype=torch.float32, device="npu:0")
         prerequisite_done = torch.npu.Event()
 
         with torch.npu.stream(prerequisite_stream):
@@ -403,7 +374,10 @@ class NPUCompactLayoutRoundTripTest(unittest.TestCase):
         def log_capacity(stage):
             device_empty = scheduler.empty_lcm_blocks()
             host_free = scheduler.host_pool_free_blocks()
-            print(f"[cache-capacity] {stage} device_used={device_capacity - device_empty} device_empty={device_empty} device_available={scheduler.available_lcm_blocks()} host_used={host_capacity - host_free} host_free={host_free} host_cached={scheduler.host_pool_cached_blocks()}", flush=True)
+            print(
+                f"[cache-capacity] {stage} device_used={device_capacity - device_empty} device_empty={device_empty} device_available={scheduler.available_lcm_blocks()} host_used={host_capacity - host_free} host_free={host_free} host_cached={scheduler.host_pool_cached_blocks()}",
+                flush=True,
+            )
 
         log_capacity("initial")
 
@@ -480,12 +454,8 @@ class NPUCompactLayoutRoundTripTest(unittest.TestCase):
         print(f"Initial: {free_initial}, before ACK: {free_before_ack}")
 
         # D. Construct matching Ascend transfer layout.
-        first = torch.full(
-            (256,), 0xCC, dtype=torch.uint8, device="npu:0"
-        )
-        second = torch.full(
-            (256,), 0xCC, dtype=torch.uint8, device="npu:0"
-        )
+        first = torch.full((256,), 0xCC, dtype=torch.uint8, device="npu:0")
+        second = torch.full((256,), 0xCC, dtype=torch.uint8, device="npu:0")
 
         layout = self.CacheTransferLayout(
             num_lcm_blocks=64,
@@ -501,9 +471,7 @@ class NPUCompactLayoutRoundTripTest(unittest.TestCase):
                 self.CacheGroupLayout(
                     group_id="swa",
                     cache_blocks_per_lcm_block=1,
-                    fields=(
-                        self.CacheField("layer.1.state", 0, 64, 10, 5),
-                    ),
+                    fields=(self.CacheField("layer.1.state", 0, 64, 10, 5),),
                 ),
             ),
             buffers=(first, second),
@@ -512,9 +480,7 @@ class NPUCompactLayoutRoundTripTest(unittest.TestCase):
 
         pool = _SyntheticPool(layout)
 
-        with patch.object(
-            self.executor_module, "_HOST_MEM_HEADROOM_BYTES", 0
-        ):
+        with patch.object(self.executor_module, "_HOST_MEM_HEADROOM_BYTES", 0):
             executor = self.executor_module.HostCacheExecutor(
                 pool,
                 draft_pool=None,
@@ -537,9 +503,7 @@ class NPUCompactLayoutRoundTripTest(unittest.TestCase):
         # E. Fill the actual Device source blocks with identifiable bytes.
         expected = {}
 
-        for group_id, src_id, dst_id in zip(
-            group_ids, src_pages, dst_pages
-        ):
+        for group_id, src_id, dst_id in zip(group_ids, src_pages, dst_pages):
             if group_id == 0:
                 k_value = 0x10 + src_id
                 v_value = 0x20 + src_id
@@ -547,8 +511,8 @@ class NPUCompactLayoutRoundTripTest(unittest.TestCase):
                 first_offset = 8 + src_id * 8
                 second_offset = 16 + src_id * 12
 
-                first[first_offset:first_offset + 4].fill_(k_value)
-                second[second_offset:second_offset + 6].fill_(v_value)
+                first[first_offset : first_offset + 4].fill_(k_value)
+                second[second_offset : second_offset + 6].fill_(v_value)
 
                 expected[(group_id, dst_id, 0)] = torch.full(
                     (4,), k_value, dtype=torch.uint8
@@ -560,7 +524,7 @@ class NPUCompactLayoutRoundTripTest(unittest.TestCase):
                 state_value = 0x70 + src_id
                 state_offset = 64 + src_id * 10
 
-                first[state_offset:state_offset + 5].fill_(state_value)
+                first[state_offset : state_offset + 5].fill_(state_value)
 
                 expected[(group_id, dst_id, 0)] = torch.full(
                     (5,), state_value, dtype=torch.uint8
@@ -570,9 +534,7 @@ class NPUCompactLayoutRoundTripTest(unittest.TestCase):
 
         transfers = [
             (int(group), int(src), int(dst))
-            for group, src, dst in zip(
-                group_ids, src_pages, dst_pages
-            )
+            for group, src, dst in zip(group_ids, src_pages, dst_pages)
         ]
 
         # F. Create a real pending prerequisite on Ascend.
@@ -680,7 +642,8 @@ class NPUCompactLayoutRoundTripTest(unittest.TestCase):
         }
         print(f"After ACK: {free_after_ack}, available-page deltas: {released}")
         self.assertEqual(
-            lcm_after - lcm_before, 6,
+            lcm_after - lcm_before,
+            6,
             f"Expected six pages to become available after WriteBackDone({op_id})",
         )
 

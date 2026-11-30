@@ -5359,8 +5359,7 @@ TEST_F(StreamingSinkSuite, DuplicateWriteBackDoneIsIgnored) {
     ASSERT_TRUE(stream_wb.has_value());
     EXPECT_FALSE(FindWriteBack(FinishAndReap("r1")).has_value());
     const std::int32_t free_after_reap = scheduler_->AvailableLcmBlocks();
-    EXPECT_EQ(free_after_reap, free_at_start - 6)
-        << "six Device blocks remain unavailable before WriteBackDone";
+    EXPECT_EQ(free_after_reap, free_at_start - 6) << "six Device blocks remain unavailable before WriteBackDone";
 
     SendWriteBackDone(stream_wb->op_ids.at(0));
     ASSERT_EQ(scheduler_->HostPoolCachedBlocks(), 6);
@@ -5560,8 +5559,7 @@ TEST_F(HostHitSuite, RepeatedHostLoadBackKeepsPoolBalanced) {
         const ExecutionPlan plan = PlanOnce();
         const ForwardBatch* forward = FindForwardBatch(plan);
         ASSERT_NE(forward, nullptr);
-        ASSERT_EQ(forward->request_ids,
-                  std::vector<std::string>{spec.request_id});
+        ASSERT_EQ(forward->request_ids, std::vector<std::string>{spec.request_id});
 
         const auto load = FindLoadBack(plan);
         if (require_host_hit) {
@@ -5582,17 +5580,14 @@ TEST_F(HostHitSuite, RepeatedHostLoadBackKeepsPoolBalanced) {
         const ExecutionPlan finalize = PlanOnce();
         const ForwardBatch* decode = FindForwardBatch(finalize);
         ASSERT_NE(decode, nullptr);
-        ASSERT_EQ(decode->request_ids,
-                  std::vector<std::string>{spec.request_id});
+        ASSERT_EQ(decode->request_ids, std::vector<std::string>{spec.request_id});
         AckWriteBacks(finalize);
         AckWriteBacks(FinishAndReap(spec.request_id));
         AckWriteBacks(PlanOnce());
 
         EXPECT_EQ(scheduler_->AvailableLcmBlocks(), device_capacity);
         EXPECT_EQ(scheduler_->HostPoolPinnedBlocks(), 0);
-        EXPECT_EQ(scheduler_->HostPoolFreeBlocks() +
-                      scheduler_->HostPoolCachedBlocks(),
-                  host_capacity);
+        EXPECT_EQ(scheduler_->HostPoolFreeBlocks() + scheduler_->HostPoolCachedBlocks(), host_capacity);
     };
 
     std::int32_t steady_host_free = 0;
@@ -5600,14 +5595,9 @@ TEST_F(HostHitSuite, RepeatedHostLoadBackKeepsPoolBalanced) {
         SCOPED_TRACE(round);
         const auto suffix = std::to_string(round);
 
-        ASSERT_NO_FATAL_FAILURE(run_request(
-            MakeRequestSpec("repeat-hit-" + suffix, /*num_pages=*/5), true));
-        ASSERT_NO_FATAL_FAILURE(run_request(
-            MakeRequestSpec("repeat-churn-a-" + suffix, /*num_pages=*/5, 501),
-            false));
-        ASSERT_NO_FATAL_FAILURE(run_request(
-            MakeRequestSpec("repeat-churn-b-" + suffix, /*num_pages=*/5, 801),
-            false));
+        ASSERT_NO_FATAL_FAILURE(run_request(MakeRequestSpec("repeat-hit-" + suffix, /*num_pages=*/5), true));
+        ASSERT_NO_FATAL_FAILURE(run_request(MakeRequestSpec("repeat-churn-a-" + suffix, /*num_pages=*/5, 501), false));
+        ASSERT_NO_FATAL_FAILURE(run_request(MakeRequestSpec("repeat-churn-b-" + suffix, /*num_pages=*/5, 801), false));
 
         if (round == 0) {
             steady_host_free = scheduler_->HostPoolFreeBlocks();
