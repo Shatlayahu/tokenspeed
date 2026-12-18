@@ -1,0 +1,21 @@
+model,file,session,turn,fields,previous,final
+4b,high.json,S07-code,1,output completion_tokens,The session key for this incident is CRIMSON.,The session key for this incident is CRIMSON. The incident involves an account migrated to a new tier with no manual overrides or regional changes. No further action is needed as the incident context is fully documented.
+4b,high.json,S07-code,2,messages prompt_tokens,The session key is CRIMSON and the returned value is 411.,The session key is CRIMSON and the returned value is 411.
+4b,high.json,S07-code,3,messages prompt_tokens,The session key is CRIMSON and the log search value is 411.,The session key is CRIMSON and the log search value is 411.
+4b,dynamic/round_01.json,S01-finance,4,output completion_tokens,The session key is PURPLE and the latest quote service value is 465.,The session key is PURPLE and the latest quote value is 465.
+4b,dynamic/round_01.json,S07-code,4,messages prompt_tokens,The session key is CRIMSON and the latest log search value is 148.,The session key is CRIMSON and the latest log search value is 148.
+4b,dynamic/round_02.json,S01-finance,5,messages output prompt_tokens completion_tokens,The session key is PURPLE and the latest quote service value is 223.,The session key is PURPLE and the latest quote value is 223.
+4b,dynamic/round_02.json,S07-code,5,messages prompt_tokens,The session key is CRIMSON and the latest log search value is 795.,The session key is CRIMSON and the latest log search value is 795.
+4b,dynamic/round_03.json,S01-finance,6,messages output prompt_tokens completion_tokens,The session key is PURPLE and the latest quote service value is 597.,The session key is PURPLE and the latest quote value is 597.
+4b,dynamic/round_03.json,S07-code,6,messages prompt_tokens,The session key is CRIMSON and the latest log search value is 172.,The session key is CRIMSON and the latest log search value is 172.
+4b,dynamic/round_04.json,S01-finance,7,messages output prompt_tokens completion_tokens,The session key is PURPLE and the latest quote service value is 374.,The session key is PURPLE and the latest quote value is 374.
+4b,dynamic/round_04.json,S07-code,7,messages prompt_tokens,The session key is CRIMSON and the latest log search value is 799.,The session key is CRIMSON and the latest log search value is 799.
+4b,dynamic/round_05.json,S01-finance,8,messages output prompt_tokens completion_tokens,The session key is PURPLE and the latest quote service value is 626.,The session key is PURPLE and the latest quote value is 626.
+4b,dynamic/round_05.json,S07-code,8,messages prompt_tokens,The session key is CRIMSON and the latest log search value is 558.,The session key is CRIMSON and the latest log search value is 558.
+4b,dynamic/round_06.json,S01-finance,9,messages output prompt_tokens completion_tokens,The session key is PURPLE and the latest quote service value is 638.,The session key is PURPLE and the latest quote value is 638.
+4b,dynamic/round_06.json,S07-code,9,messages prompt_tokens,The session key is CRIMSON and the latest log search value is 675.,The session key is CRIMSON and the latest log search value is 675.
+4b,dynamic/round_07.json,S01-finance,10,messages output prompt_tokens completion_tokens,The session key is PURPLE and the latest quote service value is 752.,The session key is PURPLE and the latest quote value is 752.
+4b,dynamic/round_07.json,S07-code,10,messages prompt_tokens,The session key is CRIMSON and the latest log search value is 168.,The session key is CRIMSON and the latest log search value is 168.
+4b,dynamic/round_08.json,S01-finance,11,messages output prompt_tokens completion_tokens,The session key is PURPLE and the latest quote service value is 438.,The session key is PURPLE and the latest quote value is 438.
+4b,dynamic/round_08.json,S07-code,11,messages prompt_tokens,The session key is CRIMSON and the latest log search value is 339.,The session key is CRIMSON and the latest log search value is 339.
+9b,low.json,S01-finance,3,output completion_tokens,The session key is PURPLE and the quote service value is 406.,The session key is PURPLE and the returned value is 406.

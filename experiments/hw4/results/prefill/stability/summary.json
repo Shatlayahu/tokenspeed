@@ -1,0 +1,12 @@
+{
+  "start_epoch": 1797466080.1508875,
+  "end_epoch": 1797467883.0279994,
+  "elapsed_s": 1802.877113390714,
+  "rounds": 257,
+  "failed_rounds": 0,
+  "scheduled": 5140,
+  "verified_requests": 5140,
+  "quality_passed": 5140,
+  "meets_target": true,
+  "all_ok": true
+}

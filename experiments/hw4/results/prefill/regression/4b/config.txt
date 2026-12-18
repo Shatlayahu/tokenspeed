@@ -1,0 +1,4 @@
+model=4b
+config=11
+devices=4,5
+cache=~/hw4-final-runs/cache/4b/11

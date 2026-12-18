@@ -1,0 +1,173 @@
+{
+  "model": "9b",
+  "devices": [
+    4,
+    5
+  ],
+  "tp": 2,
+  "config": "11",
+  "arrival": "high",
+  "warmup_rounds": 1,
+  "flush_between_rounds": false,
+  "min_seconds": 1800,
+  "min_rounds": 120,
+  "min_requests": 2400,
+  "abort_after_consecutive_round_errors": 3,
+  "dry_run": {
+    "concurrency": 8,
+    "plan": [
+      {
+        "session": "S00-travel",
+        "domain": "travel",
+        "noun": "itinerary",
+        "tool_name": "flight price lookup",
+        "framing": "You are planning a multi-city trip for a client.",
+        "key": "ORANGE",
+        "turns": 2,
+        "filler_reps": 20,
+        "tool_value": "450",
+        "tool_waits": [
+          0.255
+        ],
+        "arrival_offset_s": 0.0
+      },
+      {
+        "session": "S01-finance",
+        "domain": "finance",
+        "noun": "portfolio",
+        "tool_name": "quote service",
+        "framing": "You are reviewing a client portfolio before a rebalance.",
+        "key": "PURPLE",
+        "turns": 3,
+        "filler_reps": 6,
+        "tool_value": "406",
+        "tool_waits": [
+          1.333,
+          0.238
+        ],
+        "arrival_offset_s": 0.015
+      },
+      {
+        "session": "S02-support",
+        "domain": "support",
+        "noun": "ticket",
+        "tool_name": "order status API",
+        "framing": "You are handling an escalated customer support ticket.",
+        "key": "SILVER",
+        "turns": 2,
+        "filler_reps": 6,
+        "tool_value": "728",
+        "tool_waits": [
+          1.044
+        ],
+        "arrival_offset_s": 0.334
+      },
+      {
+        "session": "S03-code",
+        "domain": "code",
+        "noun": "incident",
+        "tool_name": "log search",
+        "framing": "You are triaging a production incident from alert context.",
+        "key": "AMBER",
+        "turns": 2,
+        "filler_reps": 30,
+        "tool_value": "288",
+        "tool_waits": [
+          1.279
+        ],
+        "arrival_offset_s": 1.352
+      },
+      {
+        "session": "S04-travel",
+        "domain": "travel",
+        "noun": "itinerary",
+        "tool_name": "flight price lookup",
+        "framing": "You are planning a multi-city trip for a client.",
+        "key": "COBALT",
+        "turns": 3,
+        "filler_reps": 6,
+        "tool_value": "788",
+        "tool_waits": [
+          1.288,
+          1.578
+        ],
+        "arrival_offset_s": 1.426
+      },
+      {
+        "session": "S05-finance",
+        "domain": "finance",
+        "noun": "portfolio",
+        "tool_name": "quote service",
+        "framing": "You are reviewing a client portfolio before a rebalance.",
+        "key": "JASPER",
+        "turns": 2,
+        "filler_reps": 12,
+        "tool_value": "778",
+        "tool_waits": [
+          0.439
+        ],
+        "arrival_offset_s": 2.075
+      },
+      {
+        "session": "S06-support",
+        "domain": "support",
+        "noun": "ticket",
+        "tool_name": "order status API",
+        "framing": "You are handling an escalated customer support ticket.",
+        "key": "INDIGO",
+        "turns": 3,
+        "filler_reps": 30,
+        "tool_value": "808",
+        "tool_waits": [
+          1.038,
+          0.462
+        ],
+        "arrival_offset_s": 2.479
+      },
+      {
+        "session": "S07-code",
+        "domain": "code",
+        "noun": "incident",
+        "tool_name": "log search",
+        "framing": "You are triaging a production incident from alert context.",
+        "key": "CRIMSON",
+        "turns": 3,
+        "filler_reps": 6,
+        "tool_value": "411",
+        "tool_waits": [
+          1.539,
+          0.698
+        ],
+        "arrival_offset_s": 2.561
+      }
+    ]
+  },
+  "command": [
+    "~/venvs/tokenspeed/bin/python",
+    "~/hw4/agent_replay_live.py",
+    "--model",
+    "qwen3.5-9b",
+    "--base-url",
+    "http://127.0.0.1:8012",
+    "--arrival",
+    "high",
+    "--sessions",
+    "8",
+    "--concurrency",
+    "8",
+    "--max-tokens",
+    "160",
+    "--stagger-s",
+    "0.4",
+    "--seed",
+    "20261214",
+    "--output",
+    "ROUND.json"
+  ],
+  "hashes": {
+    "~/hw4/hw4_stability_9b.py": "cfc8c7e1d04a1bcac46f94d94caaea4cd996778fd0bc34b1b5e447fdf77a7a4b",
+    "~/hw4/run_dynamic_ablation.sh": "0ea26417d36330ef9f8cc1e5a64507a16670919a89bedc63913b376e6822d6cb",
+    "~/hw4/serve_prefill_ablation.sh": "0d0b7e1b5a1c70983fd12f421848e3eaf637c1ad9d8387bd4a38818c053ba447",
+    "~/hw4/agent_replay_live.py": "b2e6c252af5947ea6be046efc5cfe81a0d3cb6e2a35f1e18290b98d943267e2a"
+  }
+}

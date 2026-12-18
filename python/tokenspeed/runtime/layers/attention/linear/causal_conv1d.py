@@ -36,7 +36,7 @@ PAD_SLOT_ID = -1
 
 
 @triton.jit(
-    do_not_specialize=["seqlen"],
+    do_not_specialize=["seqlen", "stride_o_dim"],
     do_not_specialize_on_alignment=["token_chunk_offset_ptr"],
 )
 def _causal_conv1d_fwd_kernel(  # continuous batching
@@ -65,7 +65,7 @@ def _causal_conv1d_fwd_kernel(  # continuous batching
     stride_istate_dim: tl.constexpr,
     stride_istate_token: tl.constexpr,
     stride_o_seq: tl.constexpr,
-    stride_o_dim: tl.constexpr,
+    stride_o_dim: tl.int32,  # HW4: dynamic output stride
     stride_o_token,
     # others
     pad_slot_id: tl.constexpr,

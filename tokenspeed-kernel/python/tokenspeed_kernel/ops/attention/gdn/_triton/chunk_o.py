@@ -25,11 +25,17 @@
 # -*- coding: utf-8 -*-
 
 
+import os
+
 import torch
 from tokenspeed_kernel._triton import tl, triton
 from tokenspeed_kernel.ops.attention.gdn._triton.index import prepare_chunk_indices
 from tokenspeed_kernel.ops.attention.gdn._triton.op import exp, safe_exp
 from tokenspeed_kernel.platform import current_platform, pdl_enabled
+
+# Enable the Ascend BF16 TP=2 OutputO optimization explicitly.
+_HW4_OUTPUT_O = os.environ.get("TS_HW4_OUTPUT_O") == "1"
+_HW4_OUTPUT_O_LOGGED = False
 
 
 @triton.heuristics(
@@ -178,6 +184,34 @@ def chunk_fwd_o(
     BM = 16
     NUM_ROW_TILES = triton.cdiv(BT, BM)
 
+    # HW4: eliminate redundant QK computation across V tiles.
+    global _HW4_OUTPUT_O_LOGGED
+
+    hw4_supported = (
+        q.device.type == "npu"
+        and q.dtype == torch.bfloat16
+        and k.dtype == torch.bfloat16
+        and v.dtype == torch.bfloat16
+        and h.dtype == torch.bfloat16
+        and K == 128
+        and V == 128
+        and Hg == 8
+        and H == 16
+    )
+
+    hw4_active = _HW4_OUTPUT_O and hw4_supported
+
+    bv = 128 if hw4_active or current_platform().is_cdna4 else 32
+
+    if hw4_supported and not _HW4_OUTPUT_O_LOGGED:
+        print(
+            f"[HW4OutputO] enabled={int(hw4_active)} "
+            f"BM={BM} BV={bv} K={K} V={V} "
+            f"Hg={Hg} H={H}",
+            flush=True,
+        )
+        _HW4_OUTPUT_O_LOGGED = True
+
     def grid(meta):
         return (triton.cdiv(V, meta["BV"]), NT * NUM_ROW_TILES, B * H)
 
@@ -201,7 +235,7 @@ def chunk_fwd_o(
         NUM_ROW_TILES=NUM_ROW_TILES,
         BK=128,
         # gfx950: one 128-wide V tile reads each chunk state once.
-        BV=128 if current_platform().is_cdna4 else 32,
+        BV=bv,
         num_warps=4,
         num_stages=2,
         ENABLE_PDL=enable_pdl,

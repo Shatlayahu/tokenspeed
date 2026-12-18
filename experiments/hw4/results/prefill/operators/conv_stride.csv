@@ -1,0 +1,40 @@
+lengths,tokens,mode,layout,input_stride,output_stride,layout_ok,output_exact,state_exact,max_abs,state_max_abs,unused_ok,state_ref_ok,cpu_max_abs,cpu_ok,passed
+"(1,)",1,cold,dynamic,"(1, 4352)","(1, 1)",True,True,True,0.0,0.0,True,True,0.0014728903770446777,True,True
+"(1,)",1,warm,dynamic,"(1, 4352)","(1, 1)",True,True,True,0.0,0.0,True,True,0.0017877817153930664,True,True
+"(2,)",2,cold,dynamic,"(1, 4352)","(2, 1)",True,True,True,0.0,0.0,True,True,0.0009641349315643311,True,True
+"(2,)",2,warm,dynamic,"(1, 4352)","(2, 1)",True,True,True,0.0,0.0,True,True,0.0019255280494689941,True,True
+"(3,)",3,cold,dynamic,"(1, 4352)","(3, 1)",True,True,True,0.0,0.0,True,True,0.0017174482345581055,True,True
+"(3,)",3,warm,dynamic,"(1, 4352)","(3, 1)",True,True,True,0.0,0.0,True,True,0.0019441843032836914,True,True
+"(7,)",7,cold,dynamic,"(1, 4352)","(7, 1)",True,True,True,0.0,0.0,True,True,0.0031244754791259766,True,True
+"(7,)",7,warm,dynamic,"(1, 4352)","(7, 1)",True,True,True,0.0,0.0,True,True,0.001922011375427246,True,True
+"(8,)",8,cold,dynamic,"(1, 4352)","(8, 1)",True,True,True,0.0,0.0,True,True,0.0018675923347473145,True,True
+"(8,)",8,warm,dynamic,"(1, 4352)","(8, 1)",True,True,True,0.0,0.0,True,True,0.0018578171730041504,True,True
+"(9,)",9,cold,dynamic,"(1, 4352)","(9, 1)",True,True,True,0.0,0.0,True,True,0.0019485950469970703,True,True
+"(9,)",9,warm,dynamic,"(1, 4352)","(9, 1)",True,True,True,0.0,0.0,True,True,0.0018698573112487793,True,True
+"(127,)",127,cold,dynamic,"(1, 4352)","(127, 1)",True,True,True,0.0,0.0,True,True,0.0038851499557495117,True,True
+"(127,)",127,warm,dynamic,"(1, 4352)","(127, 1)",True,True,True,0.0,0.0,True,True,0.0037925243377685547,True,True
+"(128,)",128,cold,dynamic,"(1, 4352)","(128, 1)",True,True,True,0.0,0.0,True,True,0.0031238794326782227,True,True
+"(128,)",128,warm,dynamic,"(1, 4352)","(128, 1)",True,True,True,0.0,0.0,True,True,0.0031671524047851562,True,True
+"(129,)",129,cold,dynamic,"(1, 4352)","(129, 1)",True,True,True,0.0,0.0,True,True,0.0031851530075073242,True,True
+"(129,)",129,warm,dynamic,"(1, 4352)","(129, 1)",True,True,True,0.0,0.0,True,True,0.0037975311279296875,True,True
+"(133, 163, 170)",466,cold,dynamic,"(1, 4352)","(466, 1)",True,True,True,0.0,0.0,True,True,0.0038753747940063477,True,True
+"(133, 163, 170)",466,warm,dynamic,"(1, 4352)","(466, 1)",True,True,True,0.0,0.0,True,True,0.006095170974731445,True,True
+"(133, 163, 170)",466,mixed,dynamic,"(1, 4352)","(466, 1)",True,True,True,0.0,0.0,True,True,0.0033025741577148438,True,True
+"(300, 361)",661,cold,dynamic,"(1, 4352)","(661, 1)",True,True,True,0.0,0.0,True,True,0.0038651227951049805,True,True
+"(300, 361)",661,warm,dynamic,"(1, 4352)","(661, 1)",True,True,True,0.0,0.0,True,True,0.003894805908203125,True,True
+"(300, 361)",661,mixed,dynamic,"(1, 4352)","(661, 1)",True,True,True,0.0,0.0,True,True,0.003786444664001465,True,True
+"(128, 217, 377)",722,cold,dynamic,"(1, 4352)","(722, 1)",True,True,True,0.0,0.0,True,True,0.0038682222366333008,True,True
+"(128, 217, 377)",722,warm,dynamic,"(1, 4352)","(722, 1)",True,True,True,0.0,0.0,True,True,0.0037658214569091797,True,True
+"(128, 217, 377)",722,mixed,dynamic,"(1, 4352)","(722, 1)",True,True,True,0.0,0.0,True,True,0.0038967132568359375,True,True
+"(300, 300, 294)",894,cold,dynamic,"(1, 4352)","(894, 1)",True,True,True,0.0,0.0,True,True,0.0038224458694458008,True,True
+"(300, 300, 294)",894,warm,dynamic,"(1, 4352)","(894, 1)",True,True,True,0.0,0.0,True,True,0.0038199424743652344,True,True
+"(300, 300, 294)",894,mixed,dynamic,"(1, 4352)","(894, 1)",True,True,True,0.0,0.0,True,True,0.0038303136825561523,True,True
+"(1536,)",1536,cold,dynamic,"(1, 4352)","(1536, 1)",True,True,True,0.0,0.0,True,True,0.0038781166076660156,True,True
+"(1536,)",1536,warm,dynamic,"(1, 4352)","(1536, 1)",True,True,True,0.0,0.0,True,True,0.0038617849349975586,True,True
+"(1664,)",1664,cold,dynamic,"(1, 4352)","(1664, 1)",True,True,True,0.0,0.0,True,True,0.0038919448852539062,True,True
+"(1664,)",1664,warm,dynamic,"(1, 4352)","(1664, 1)",True,True,True,0.0,0.0,True,True,0.0039000511169433594,True,True
+"(1, 2, 3, 7, 8, 9, 63, 128)",221,cold,dynamic,"(1, 4352)","(221, 1)",True,True,True,0.0,0.0,True,True,0.0034290552139282227,True,True
+"(1, 2, 3, 7, 8, 9, 63, 128)",221,warm,dynamic,"(1, 4352)","(221, 1)",True,True,True,0.0,0.0,True,True,0.0038520097732543945,True,True
+"(1, 2, 3, 7, 8, 9, 63, 128)",221,mixed,dynamic,"(1, 4352)","(221, 1)",True,True,True,0.0,0.0,True,True,0.0038987398147583008,True,True
+"(133, 163, 170)",466,mixed,packed,"(1, 4096)","(466, 1)",True,True,True,0.0,0.0,True,True,0.003797769546508789,True,True
+"(1, 2, 3, 7, 8, 9, 63, 128)",221,mixed,packed,"(1, 4096)","(221, 1)",True,True,True,0.0,0.0,True,True,0.0037670135498046875,True,True
